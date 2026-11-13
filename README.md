@@ -256,6 +256,10 @@ a5hash 5.25 and its 32-bit (little-endian targets only), 128-bit, and low-64-bit
 The komihash table entry records an older version; the executable includes
 komihash 5.34 (same digests as 5.26: verification value 0x8157FF6D).
 
+`hashtron` benchmarks the classifier's `StringHash` UTF-8 adapter with the
+SMHasher seed as its initial state. Invalid UTF-8 bytes are replaced by U+FFFD,
+as in Go, so distinct binary inputs can collide before the hash mixing step.
+
 The sortable table variants:
 
 * **[Default AMD Ryzen 5 3350G 3.6GHz](https://rurban.github.io/smhasher/doc/table.html)**

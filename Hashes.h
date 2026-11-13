@@ -15,6 +15,12 @@
 #include "gxhash.h"
 #include "lanehash.h"
 #include "lanehash_aes.h"
+#include "hashtron.h"
+
+inline void hashtron_test(const void *key, int len, uint32_t seed, void *out) {
+  uint32_t value = hashtron_string(key, (size_t)len, seed);
+  memcpy(out, &value, sizeof(value));
+}
 
 // Scalar pfHash results are serialized as little-endian bytes.
 static inline void sm_store32(void *out, uint32_t v) {
