@@ -260,6 +260,11 @@ komihash 5.34 (same digests as 5.26: verification value 0x8157FF6D).
 SMHasher seed as its initial state. Invalid UTF-8 bytes are replaced by U+FFFD,
 as in Go, so distinct binary inputs can collide before the hash mixing step.
 
+`fxhash32` and `fxhash64` are C++ ports of the Rust `fxhash` 0.2.1 byte
+hashers. Seed zero matches the Rust default; other seeds initialize the
+internal state directly as an SMHasher extension. Their word loads use native
+byte order, so results can differ across endianness.
+
 The sortable table variants:
 
 * **[Default AMD Ryzen 5 3350G 3.6GHz](https://rurban.github.io/smhasher/doc/table.html)**
