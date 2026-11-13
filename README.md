@@ -351,6 +351,12 @@ now the same on all platforms.
 The AES-NI t1ha0 variants are x86-only; ARM builds use the portable t1ha
 implementations even when the processor supports AES.
 
+The Rust BLAKE3 variants are optional. Configure with
+`cmake -S . -B build -DSMHASHER_RUST_BLAKE3=ON` and build normally; Cargo is
+required. Cross-compilation also requires `-DSMHASHER_RUST_TARGET=<triple>`.
+`blake3` and `blake3_64` use the standard unseeded Rust digest, so they ignore
+SMHasher's seed. The C and Rust implementations use separate linked libraries.
+
 Columns
 -------
 
