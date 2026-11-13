@@ -11,6 +11,7 @@ endif()
 project(SMHasher C CXX ASM)
 
 include(CheckCCompilerFlag)
+include(CheckCXXCompilerFlag)
 # Check if the same compile family is used for both C and CXX
 if(NOT (CMAKE_C_COMPILER_ID STREQUAL CMAKE_CXX_COMPILER_ID))
   message(WARNING "CMAKE_C_COMPILER_ID (${CMAKE_C_COMPILER_ID}) is different "
@@ -717,7 +718,7 @@ set_source_files_properties(
     ${ASCON_SRC}
     PROPERTIES COMPILE_FLAGS "-Iasconhashv12 -DASCON_INLINE_MODE")
 
-if(NOT (CMAKE_BUILD_TYPE STREQUAL "Debug"))
+if(PROCESSOR_FAMILY STREQUAL "Intel" AND NOT (CMAKE_BUILD_TYPE STREQUAL "Debug"))
   # PMP breaks Debug build
   if(NOT (CMAKE_BUILD_TYPE STREQUAL "Asan"))
     set(PMPML_SRC PMP_Multilinear.cpp PMP_Multilinear_64.cpp
@@ -942,6 +943,11 @@ if(NOT (CMAKE_CROSSCOMPILING) OR QEMU_TESTING)
     add_executable(SuperFastUnsignedTest superfast_portability_test.cpp SuperFastHash.cpp)
     target_compile_options(SuperFastUnsignedTest PRIVATE -funsigned-char)
     add_test(SuperFastUnsigned SuperFastUnsignedTest)
+  endif()
+  if(AES_FOUND AND UNIX AND PROCESSOR_FAMILY STREQUAL "Arm")
+    add_executable(GxhashPartialTest gxhash_partial_test.c)
+    target_link_libraries(GxhashPartialTest SMHasherSupport ${CMAKE_THREAD_LIBS_INIT})
+    add_test(GxhashPartial GxhashPartialTest)
   endif()
   add_test(List SMHasher --list)
   add_test(VerifyAll SMHasher --test=VerifyAll --verbose)
