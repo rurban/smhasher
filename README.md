@@ -333,6 +333,12 @@ effective seed, and zero-pad only the final NH block. Their verification values
 therefore differ from the former unseeded, over-reading implementation, and are
 now the same on all platforms.
 
+The optional `--test=Null` probe hashes a NULL pointer with length zero using
+seeds 0 and 1, reports identical results as a seed failure, and notes all-zero
+keys that hash to zero. A zero result by itself is only diagnostic. Because
+some hash APIs do not accept NULL even for an empty key, this probe can crash
+such a hash and is not included in the default test suite.
+
 Columns
 -------
 
