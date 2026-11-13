@@ -11,6 +11,11 @@ endif()
 project(SMHasher C CXX ASM)
 
 include(CheckCCompilerFlag)
+find_package(ZLIB QUIET)
+if(ZLIB_FOUND)
+  add_definitions(-DHAVE_ZLIB)
+  set(COMPRESSIBILITY_SRC CompressibilityTest.cpp)
+endif()
 # Check if the same compile family is used for both C and CXX
 if(NOT (CMAKE_C_COMPILER_ID STREQUAL CMAKE_CXX_COMPILER_ID))
   message(WARNING "CMAKE_C_COMPILER_ID (${CMAKE_C_COMPILER_ID}) is different "
@@ -770,6 +775,7 @@ endif()
 add_library(
   SMHasherSupport STATIC
   AvalancheTest.cpp
+  ${COMPRESSIBILITY_SRC}
   Bitslice.cpp
   Bitvec.cpp
   chaskey.c
@@ -859,6 +865,10 @@ add_library(
   rainstorm_test.cpp
   )
 
+if(ZLIB_FOUND)
+  target_link_libraries(SMHasherSupport PUBLIC ZLIB::ZLIB)
+endif()
+
 add_executable(SMHasher main.cpp)
 
 if(ipo_supported)
@@ -942,6 +952,11 @@ if(NOT (CMAKE_CROSSCOMPILING) OR QEMU_TESTING)
     add_executable(SuperFastUnsignedTest superfast_portability_test.cpp SuperFastHash.cpp)
     target_compile_options(SuperFastUnsignedTest PRIVATE -funsigned-char)
     add_test(SuperFastUnsigned SuperFastUnsignedTest)
+  endif()
+  if(ZLIB_FOUND)
+    add_executable(CompressibilityRegression compressibility_test.cpp)
+    target_link_libraries(CompressibilityRegression SMHasherSupport ${CMAKE_THREAD_LIBS_INIT})
+    add_test(Compressibility CompressibilityRegression)
   endif()
   add_test(List SMHasher --list)
   add_test(VerifyAll SMHasher --test=VerifyAll --verbose)

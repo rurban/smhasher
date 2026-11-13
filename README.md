@@ -333,6 +333,12 @@ effective seed, and zero-pad only the final NH block. Their verification values
 therefore differ from the former unseeded, over-reading implementation, and are
 now the same on all platforms.
 
+When zlib is available, `--test=Compressibility` repeatedly hashes its own
+output and compresses 1 MiB of the resulting stream. For 32-bit hashes, two
+domain-separated outputs form each 64-bit state to avoid short-state birthday
+cycles dominating the result. A compressed size below 99.5% fails the test.
+Passing this test does not establish randomness or cryptographic security.
+
 Columns
 -------
 
