@@ -8,6 +8,9 @@
 #include "DifferentialTest.h"
 #include "HashMapTest.h"
 #include "CollisionAttack.h"
+#ifdef HAVE_TESTU01
+void TestU01Test(HashInfo *info, int battery);
+#endif
 
 #if NCPU > 1 // disable with -DNCPU=0 or 1
 #include <thread>
@@ -49,6 +52,11 @@ bool g_testPrng        = false;
 bool g_testBIC         = false;
 bool g_testBadSeeds    = false;
 bool g_testHashFlood   = false;
+#ifdef HAVE_TESTU01
+bool g_testU01SmallCrush = false;
+bool g_testU01Crush = false;
+bool g_testU01BigCrush = false;
+#endif
 //bool g_testLongNeighbors = false;
 
 double g_speed = 0.0;
@@ -83,6 +91,11 @@ TestOpts g_testopts[] =
 { g_testPrng,         "Prng" },
 { g_testHashFlood,    "HashFlood" },
 { g_testBadSeeds,     "BadSeeds" },
+#ifdef HAVE_TESTU01
+{ g_testU01SmallCrush, "TestU01SmallCrush" },
+{ g_testU01Crush,      "TestU01Crush" },
+{ g_testU01BigCrush,   "TestU01BigCrush" },
+#endif
 //{ g_testLongNeighbors,"LongNeighbors" }
 };
 
@@ -1069,6 +1082,12 @@ void test ( hashfunc<hashtype> hash, HashInfo* info )
     printf("\n");
     fflush(NULL);
   }
+#ifdef HAVE_TESTU01
+  if (g_testU01SmallCrush) TestU01Test(info, 0);
+  if (g_testU01Crush) TestU01Test(info, 1);
+  if (g_testU01BigCrush) TestU01Test(info, 2);
+#endif
+
 
   //-----------------------------------------------------------------------------
   // Speed tests
