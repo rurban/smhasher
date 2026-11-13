@@ -333,6 +333,9 @@ effective seed, and zero-pad only the final NH block. Their verification values
 therefore differ from the former unseeded, over-reading implementation, and are
 now the same on all platforms.
 
+The AES-NI t1ha0 variants are x86-only; ARM builds use the portable t1ha
+implementations even when the processor supports AES.
+
 Columns
 -------
 
