@@ -333,6 +333,13 @@ effective seed, and zero-pad only the final NH block. Their verification values
 therefore differ from the former unseeded, over-reading implementation, and are
 now the same on all platforms.
 
+`--test=Arithmetic` checks whether `h(a)+h(b)` equals `h(c)+h(d)` modulo
+2^32 when the distinct integer-key pairs have equal sums. It tests random
+32-bit keys and adjacent-byte patterns, using the first 32 output bits and
+seed zero. Two or more matches fail; for independent uniform hashes the
+expected number in 200,000 trials is about 0.000047. This measures one
+arithmetic relation, not general cryptographic security.
+
 Columns
 -------
 
