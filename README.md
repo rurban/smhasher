@@ -333,6 +333,9 @@ effective seed, and zero-pad only the final NH block. Their verification values
 therefore differ from the former unseeded, over-reading implementation, and are
 now the same on all platforms.
 
+The Avalanche test reports the average absolute bias across all input/output
+bit pairs as well as the worst bias. The failure threshold uses the worst bias.
+
 Columns
 -------
 
