@@ -333,6 +333,14 @@ effective seed, and zero-pad only the final NH block. Their verification values
 therefore differ from the former unseeded, over-reading implementation, and are
 now the same on all platforms.
 
+The `Wide` test (also selectable with `--test=Wide`) measures per-output-bit
+correlation between 65,536 adjacent counter keys. Each key is 64 bytes, with a
+little-endian counter and zero padding, using seed 0. For independent unbiased
+outputs, each bit should change in half of adjacent pairs; the test reports
+the worst standardized deviation and fails above seven standard deviations.
+This detects only this class of correlation, not all possible patterns or a
+universal measure of how “wide” a hash can go.
+
 Columns
 -------
 
