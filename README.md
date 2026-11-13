@@ -333,6 +333,11 @@ effective seed, and zero-pad only the final NH block. Their verification values
 therefore differ from the former unseeded, over-reading implementation, and are
 now the same on all platforms.
 
+For full 32-bit and truncated-bit collision tests with at most ten expected
+collisions, SMHasher estimates the upper-tail probability with a Poisson
+approximation. It warns at probability 0.0001 and fails at 0.000001; larger
+expected counts retain the existing ratio-based checks.
+
 Columns
 -------
 
