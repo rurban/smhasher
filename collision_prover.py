@@ -54,6 +54,8 @@ def table(results):
             res = "found" if r.counts else "found, not counted"
         elif r.status == "REJECTED":
             res = "rejected"
+        elif r.status == "SKIPPED":
+            res = "skipped (%s)" % r.why
         elif r.why == "not attempted":
             res = "not attempted - argued infeasible (see docstring): %s" % r.reason
         else:
