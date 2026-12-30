@@ -1,3 +1,4 @@
+#include <stdint.h>
 #define MUM_V1
 #define MUM_CANONICAL_ENDIAN
 #include "mum.h"

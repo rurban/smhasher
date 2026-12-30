@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include "SpookyV2.h"
 
 static void store_le(void *out, uint64_t value, unsigned bytes) {
