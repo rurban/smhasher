@@ -848,6 +848,11 @@ target_link_libraries(SMHasher SMHasherSupport
                       ${HIGHWAY_LIB} ${BLAKE3_LIB} ${AHASH_C_LIB}
                       ${CMAKE_THREAD_LIBS_INIT})
 
+add_executable(CollisionSolverProbe EXCLUDE_FROM_ALL collision_solver_probe.cpp)
+target_link_libraries(CollisionSolverProbe SMHasherSupport
+                      ${HIGHWAY_LIB} ${BLAKE3_LIB} ${AHASH_C_LIB}
+                      ${CMAKE_THREAD_LIBS_INIT})
+
 SET(exectargets ${exectargets} SMHasher)
 # add_executable( bittest bittest.cpp )
 #
@@ -866,6 +871,8 @@ endif()
 
 if(NOT (CMAKE_CROSSCOMPILING) OR QEMU_TESTING)
   enable_testing()
+  add_executable(CollisionAttackTest collision_attack_test.cpp)
+  add_test(CollisionAttackRegression CollisionAttackTest)
   add_test(List SMHasher --list)
   add_test(VerifyAll SMHasher --test=VerifyAll --verbose)
   add_test(Sanity SMHasher --test=Sanity)
