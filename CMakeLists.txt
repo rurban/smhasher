@@ -245,6 +245,13 @@ if(CMAKE_COMPILER_IS_GNUCC
   set(CMAKE_LINKER_FLAGS_DEBUG
       "${CMAKE_LINKER_FLAGS_DEBUG} -fno-omit-frame-pointer -fsanitize=address,undefined"
   )
+  if(CMAKE_C_COMPILER_ID STREQUAL GNU)
+    # gcc assumes 64-byte aligned locals with AVX-512 (e.g. -march=znver4), but
+    # the ASan use-after-return fake stack frames are not: aligned zmm stores
+    # into them fault (seen in blake3 on the AMD github runners).
+    set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} --param asan-use-after-return=0")
+    set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} --param asan-use-after-return=0")
+  endif()
   # IF (SSE2_TRUE) set(CMAKE_C_FLAGS   "${CMAKE_C_FLAGS} -msse2")
   # set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -msse2") ENDIF (SSE2_TRUE) IF
   # (SSE42_TRUE) set(CMAKE_C_FLAGS   "${CMAKE_C_FLAGS} -msse4")
