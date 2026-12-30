@@ -74,7 +74,8 @@ jobs:
         -DCMAKE_CXX_FLAGS="-mips32r2 -mtune=24kc"
         -DCMAKE_EXE_LINKER_FLAGS=-static
     - run: cmake --build build-mips --target SMHasher -j4
-    - run: qemu-mips -cpu 24Kc build-mips/SMHasher --test=VerifyAll --verbose
+    # the hard-float glibc of the cross toolchain needs a cpu with fpu
+    - run: qemu-mips -cpu 24Kf build-mips/SMHasher --test=VerifyAll --verbose
   macOS:
     name: macOS
     runs-on: macOS-latest
