@@ -651,10 +651,13 @@ HashInfo g_hashes[] =
 #define MUMLOW_VERIF         0x7F898826
 #define MUMv3_VERIF          0xB5560703
 #endif
+// mum.h uses a different unroll factor on PPC64, which gives a different hash
+#ifndef __PPC64__
 { mum_hash_test,        64, MUM_VERIF,  "MUM",         "github.com/vnmakarov/mum-hash", POOR,
   {0x0} /* !! and many more. too many */ },
 { mum_low_test,         32, MUMLOW_VERIF,"MUMlow",     "github.com/vnmakarov/mum-hash", GOOD,
   {0x11fb062a, 0x3ca9411b, 0x3edd9a7d, 0x41f18860, 0x691457ba} /* !! */ },
+#endif
 { mum_v3_hash_test,     64, MUMv3_VERIF, "MUMv3",      "github.com/vnmakarov/mum-hash", POOR,
   {0x0, 0x8bd72b8c, 0xf00000ff} /* !! and many more. too many */},
 { xmsx32_test,          32, 0x6B54E1D4, "xmsx32", "XMSX-32", GOOD, { 0x1505929f, 0xf0a6a74a } },
