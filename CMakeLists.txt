@@ -878,8 +878,16 @@ if(NOT (CMAKE_CROSSCOMPILING) OR QEMU_TESTING)
   enable_testing()
   add_executable(CollisionAttackTest collision_attack_test.cpp)
   add_test(CollisionAttackRegression CollisionAttackTest)
+  add_executable(VHashPortabilityTest vhash_portability_test.cpp)
+  target_link_libraries(VHashPortabilityTest SMHasherSupport ${CMAKE_THREAD_LIBS_INIT})
+  add_test(VHashPortability VHashPortabilityTest)
   find_program(PYTHON3_EXECUTABLE NAMES python3 python)
-  if(PYTHON3_EXECUTABLE AND NOT MSVC)
+  # the collision prover self test runs only on fast (Release) native linux x86_64
+  if(PYTHON3_EXECUTABLE AND NOT CMAKE_CROSSCOMPILING
+     AND CMAKE_SYSTEM_NAME STREQUAL "Linux"
+     AND CMAKE_SYSTEM_PROCESSOR STREQUAL "x86_64"
+     AND CMAKE_SIZEOF_VOID_P EQUAL 8
+     AND CMAKE_BUILD_TYPE STREQUAL "Release")
     # builds the native oracle of collision_prover.py on demand, then runs the quick self test
     add_test(NAME CollisionProverBuild
              COMMAND ${CMAKE_COMMAND} --build ${CMAKE_BINARY_DIR} --target CollisionProverVerify)

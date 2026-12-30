@@ -317,20 +317,8 @@ HashInfo g_hashes[] =
 { pearsonb128_test,    128, 0x6BEFE6EA, "pearsonbhash128", "Pearson block hash, 128-bit, low 64-bit", GOOD, {}},
 { pearsonb256_test,    256, 0x999B3C19, "pearsonbhash256", "Pearson block hash, 256-bit, low 64-bit", GOOD, {}},
 #endif
-// FIXME: seed
-#ifdef __aarch64__
-#define VHASH32_VERIF 0x0F02AEFD
-#define VHASH64_VERIF 0xFAAEE597
-#elif defined(HAVE_BIT32)
-// unstable
-#define VHASH32_VERIF 0
-#define VHASH64_VERIF 0
-#else
-#define VHASH32_VERIF 0xF0077651
-#define VHASH64_VERIF 0xF97D84FE
-#endif
-{ VHASH_32,             32, VHASH32_VERIF, "VHASH_32",    "VHASH_32 by Ted Krovetz and Wei Dai", POOR, {} },
-{ VHASH_64,             64, VHASH64_VERIF, "VHASH_64",    "VHASH_64 by Ted Krovetz and Wei Dai", POOR, {} },
+{ VHASH_32,             32, 0x488B04F8, "VHASH_32",    "VHASH_32 by Ted Krovetz and Wei Dai", POOR, {} },
+{ VHASH_64,             64, 0x026B45A6, "VHASH_64",    "VHASH_64 by Ted Krovetz and Wei Dai", POOR, {} },
 { MicroOAAT_test,       32, 0x16F1BA97,    "MicroOAAT",   "Small non-multiplicative OAAT (by funny-falcon)", POOR,
   {0x3b00} },
 #ifdef HAVE_SSE2

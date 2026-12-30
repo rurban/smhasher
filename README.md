@@ -310,6 +310,11 @@ digests and maybe bigger databases, but not for 32bit hash tables.  The
 and worse performance, but are rarely related to real security attacks, just
 the 2nd sanity AppendZeroes test against `\0` invariance is security relevant.
 
+The VHASH adapters respect the supplied length, use a fixed key with an
+effective seed, and zero-pad only the final NH block. Their verification values
+therefore differ from the former unseeded, over-reading implementation, and are
+now the same on all platforms.
+
 Columns
 -------
 
