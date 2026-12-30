@@ -37,7 +37,7 @@ jobs:
         fetch-depth: 1
         submodules: recursive
     - run: sudo apt-get update -y
-    - run: sudo apt-get install -o Acquire::Retries=5 -y gcc-aarch64-linux-gnu g++-aarch64-linux-gnu qemu-user-static
+    - run: sudo apt-get install -o Acquire::Retries=5 -y gcc-aarch64-linux-gnu g++-aarch64-linux-gnu qemu-user-binfmt
     - run: cmake -DCMAKE_TOOLCHAIN_FILE=CMakeARM64Cross.txt
     - run: make -j4 VERBOSE=1
     - run: make -j4 test ARGS=-V
@@ -49,7 +49,7 @@ jobs:
         fetch-depth: 1
         submodules: recursive
     - run: sudo apt-get update -y
-    - run: sudo apt-get install -o Acquire::Retries=5 -y gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf qemu-user-static
+    - run: sudo apt-get install -o Acquire::Retries=5 -y gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf qemu-user-binfmt
     - run: cmake -DCMAKE_TOOLCHAIN_FILE=CMakeARMCross.txt
     - run: make -j4 VERBOSE=1
     - run: make -j4 test ARGS=-V
