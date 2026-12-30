@@ -129,18 +129,9 @@ HashInfo g_hashes[] =
 { md5_128,             128, 0xF263F96F, "md5-128",     "MD5", GOOD, {} },
 { md5_64,               64, 0x12F0BA8E, "md5_64",      "MD5, bits 32-95", GOOD, {} },
 { md5_32,               32, 0xF3DFF19F, "md5_32",      "MD5, bits 32-63", GOOD, {} },
-#ifdef _MSC_VER /* truncated long to 32 */
-#  define SHA1_VERIF            0xED2F35E4
-#  define SHA1_32_VERIF         0x00000000
-#  define SHA1_64_VERIF         0x00000000
-#else
-#  define SHA1_VERIF            0x6AF411D8
-#  define SHA1_32_VERIF         0xB3122757
-#  define SHA1_64_VERIF         0x995397D5
-#endif
-{ sha1_160,            160, SHA1_VERIF, "sha1-160",     "SHA1", GOOD},
-{ sha1_32,              32, SHA1_32_VERIF,"sha1_32",    "SHA1, low 32 bits", GOOD},
-{ sha1_64,              64, SHA1_64_VERIF,"sha1_64",    "SHA1, low 64 bits", GOOD},
+{ sha1_160,            160, 0xED2F35E4, "sha1-160",     "SHA1", GOOD},
+{ sha1_32,              32, 0x480A2B09, "sha1_32",    "SHA1, low 32 bits", GOOD},
+{ sha1_64,              64, 0x296A3B95, "sha1_64",    "SHA1, low 64 bits", GOOD},
 { sha2_224,            224, 0x407AA518, "sha2-224",     "SHA2-224", POOR, {} },
 { sha2_224_64,          64, 0xF3E40ECA, "sha2-224_64",  "SHA2-224, low 64 bits", POOR, {} },
 { sha2_256,            256, 0xEBDA2FB1, "sha2-256",     "SHA2-256", GOOD, {} },
@@ -159,17 +150,10 @@ HashInfo g_hashes[] =
 { edonr224,            224, 0x83A8E7AB, "edonr224",     "EDON-R 224", GOOD, {} },
 { edonr256,            256, 0x06DD4F96, "edonr256",     "EDON-R 256", GOOD, {} },
 #endif
-// There are certain 32-bit non-Windows machines producing 0x58571F56 as verification value for blake3_c.
-// That deserves further investigation.
-#if defined HAVE_BIT32 && !defined _WIN32 && !defined __arm__
-#define BL3_VF 0x58571F56
-#else
-#define BL3_VF 0x50E4CD91
-#endif
 #ifndef HAVE_ASAN
 // blake3_c segfaults under ASan (tree-merge underflow in blake3.c:185), so skip
 // it in sanitizer builds until the upstream blake3 issue is fixed.
-{ blake3c_test,        256, BL3_VF, "blake3_c",   "BLAKE3 c",   GOOD, {0x6a09e667} },
+{ blake3c_test,        256, 0x50E4CD91, "blake3_c",   "BLAKE3 c",   GOOD, {0x6a09e667} },
 #endif
 { Tachyon_Hash, 256, 0xE9BBF229, "Tachyon", "Tachyon 256-bit C", GOOD, {} },
 #if defined(HAVE_BLAKE3)
@@ -201,25 +185,21 @@ HashInfo g_hashes[] =
 #  define POLY2_VERIF   0xA31DD921
 #  define POLY3_VERIF   0x26F7EDA0
 #  define POLY4_VERIF   0x8EE270BD
-#  define TABUL_VERIF   0x4917178C
 #elif defined __apple_build_version__ && defined __clang__
 #  define POLY1_VERIF   0xE389931F
 #  define POLY2_VERIF   0x458D056D
 #  define POLY3_VERIF   0x208145CC
 #  define POLY4_VERIF   0xE798712E
-#  define TABUL_VERIF   0x91618263
 #elif defined DEBUG
 #  define POLY1_VERIF   0x9E4BA93D
 #  define POLY2_VERIF   0x5CB4CB25
 #  define POLY3_VERIF   0x3C87C852
 #  define POLY4_VERIF   0xFF88BAF6
-#  define TABUL_VERIF   0xB49C607C
 #else
 #  define POLY1_VERIF   0x64706572
 #  define POLY2_VERIF   0xE8906EDF
 #  define POLY3_VERIF   0xF2A7E178
 #  define POLY4_VERIF   0xD4E89421
-#  define TABUL_VERIF   0xB49C607C
 #endif
 // Thomas Dybdahl Ahle, Jakob Tejs Bæk Knudsen, and Mikkel Thorup
 // "The Power of Hashing with Mersenne Primes".
@@ -227,18 +207,9 @@ HashInfo g_hashes[] =
 { poly_2_mersenne,      32, 0, "poly_2_mersenne", "Degree 2 Hashing mod 2^61-1", GOOD, {0x60e8512c} /* !! */},
 { poly_3_mersenne,      32, 0, "poly_3_mersenne", "Degree 3 Hashing mod 2^61-1", GOOD, {0x3d25f745} /* !! */},
 { poly_4_mersenne,      32, 0, "poly_4_mersenne", "Degree 4 Hashing mod 2^61-1", GOOD, {} },
-{ tabulation_test,      64, TABUL_VERIF, "tabulation",      "64-bit Tabulation with Multiply-Shift Mixer", GOOD, {} },
+{ tabulation_test,      64, 0xB49C607C, "tabulation", "64-bit Tabulation with Multiply-Shift Mixer", GOOD, {} },
 #endif
-#if defined(_MSC_VER) /* truncated long to 32 */
-#  define TABUL32_VERIF   0x3C3B7BDD
-#elif defined __FreeBSD__
-#  define TABUL32_VERIF   0x84F58D1F
-#elif defined __apple_build_version__ && defined __clang__
-#  define TABUL32_VERIF   0x2C8EDFFE
-#else
-#  define TABUL32_VERIF   0x335F64EA
-#endif
-{ tabulation_32_test,   32, TABUL32_VERIF, "tabulation32",    "32-bit Tabulation with Multiply-Shift Mixer", POOR, {} },
+{ tabulation_32_test,   32, 0x335F64EA, "tabulation32", "32-bit Tabulation with Multiply-Shift Mixer", POOR, {} },
 #ifdef HAVE_SSE42
 // all CRC's are insecure by default due to its polynomial nature.
 /* Even 32 uses crc32q, quad only */
@@ -332,12 +303,7 @@ HashInfo g_hashes[] =
 { jodyhash64_test,      64, 0xC1CBFA34, "jodyhash64",  "jodyhash, 64-bit (v7.1)", POOR, {} },
 #endif
 { lookup3_test,         32, 0x3D83917A, "lookup3",     "Bob Jenkins' lookup3", POOR, {0x21524101} /* !! */},
-#if defined(CHAR_MIN) && CHAR_MIN == 0 // Well-defined "char is unsigned" case.
-#define SFAST_VERIF 0x6306A6FE
-#elif CHAR_MIN < 0 // UB in SuperFastHash: (negative-signed << N)
-#define SFAST_VERIF 0x0C80403A
-#endif
-{ SuperFastHash_test,   32, SFAST_VERIF,"superfast",   "Paul Hsieh's SuperFastHash, CHAR_MIN:" MACRO_ITOA(CHAR_MIN), POOR, {0x0} /* !! */},
+{ SuperFastHash_test,   32, 0x0C80403A, "superfast", "Paul Hsieh's SuperFastHash", POOR, {0x0} /* !! */},
 { MurmurOAAT_test,      32, 0x5363BD98, "MurmurOAAT",  "Murmur one-at-a-time", POOR,
   {0x0 /*, 0x5bd1e995*/} /* !! */ },
 { Crap8_test,           32, 0x743E97A1, "Crap8",       "Crap8", POOR, {/*0x83d2e73b, 0x97e1cc59*/} },
@@ -718,7 +684,7 @@ HashInfo g_hashes[] =
 { gxhash64_test,        64, GX_VFY,     "gxhash64",    "gxHash, 64-bit, AES-only, unportable", GOOD, {} },
 #endif
 { xxHash64_test,        64, 0x024B7CF4, "xxHash64",    "xxHash, 64-bit", GOOD, {} },
-#if !(defined(HAVE_PTRSIZE_4) && !defined(HAVE_NEON))
+#if !(defined(HAVE_BIT32) && !defined(HAVE_NEON))
 { lanehash64_test,      64, 0x36B435A3, "lanehash64",  "lanehash, 64-bit, chained NH-32 stripes + mum short path, no AES", GOOD, {} },
 { lanehash128_test,    128, 0xB5F2A65D, "lanehash128", "lanehash, 128-bit, chained NH-32 stripes + mum short path, no AES", GOOD, {} },
 { lanehash_aes64_test,  64, 0x9FF60BEF, "lanehash_aes64",  "lanehash_aes, 64-bit, AES lanes + mum short path", GOOD, {} },

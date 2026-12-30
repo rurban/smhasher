@@ -30,7 +30,7 @@ SMhasher
 | [sha1ni_32](doc/sha1ni_32.txt)                |      1583.50 |   172.17 | 387.70 (4) |1273 | machine-specific   |
 | [sha2ni-256](doc/sha2ni-256.txt)              |      1556.66 |   180.75 | 393.79 (5) |1495 | insecure,sanity, Permutation, Zeroes, machine-specific |
 | [sha2ni-256_64](doc/sha2ni-256_64.txt)        |      1508.82 |   184.89 | 393.07 (6) |1409 | Zeroes, machine-specific |
-| [blake3_c](doc/blake3_c.txt)                  |      1298.04 |   354.25 | 563.63 (4) |16462| no 32bit portability     |
+| [blake3_c](doc/blake3_c.txt)                  |      1298.04 |   354.25 | 563.63 (4) |16462| MIPS32 LE verification fixed |
 | [rmd128](doc/rmd128.txt)                      |       294.42 |   712.67 | 930.65 (4) | 950 |                  |
 | [rmd160](doc/rmd160.txt)                      |       202.16 |  1045.79 |1287.74 (16)| 950 | Cyclic hi32      |
 | [rmd256](doc/rmd256.txt)                      |       366.21 |   615.39 | 830.04 (7) |1026 |                  |
@@ -97,7 +97,7 @@ SMhasher
 | [jodyhash32](doc/jodyhash32.txt)              |      1762.46 |    42.66 | 236.09 (2) | 153 | bias, collisions, distr, BIC LongNeighbors |
 | [jodyhash64](doc/jodyhash64.txt)              |      4861.84 |    44.05 | 234.35 (2) |1036 | bias, collisions, distr, BIC, LongNeighbors |
 | [lookup3](doc/lookup3.txt)                    |      2474.09 |    40.19 | 238.22 (3) | 408 | UB, 28% bias, collisions, 30% distr, BIC  |
-| [superfast](doc/superfast.txt)                |      2085.79 |    49.89 | 230.76 (3) | 210 | UB, bad seed 0, 91% bias, 5273.01x collisions, 37% distr, BIC |
+| [superfast](doc/superfast.txt)                |      2085.79 |    49.89 | 230.76 (3) | 210 | bad seed 0, 91% bias, 5273.01x collisions, 37% distr, BIC |
 | [MurmurOAAT](doc/MurmurOAAT.txt)              |       513.75 |   105.23 | 244.81 (4) |  45 | bad seed 0, collisions, 99.998% distr., BIC, LongNeighbors |
 | [Crap8](doc/Crap8.txt)                        |      3081.04 |    37.15 | 234.94 (2) | 245 | UB, 2.42% bias, collisions, 2% distrib |
 | [Murmur1](doc/Murmur1.txt)                    |      1955.36 |    48.84 | 236.25 (2) | 197 | UB, 1 bad seed, 511x collisions, Diff, BIC |
@@ -309,6 +309,24 @@ digests and maybe bigger databases, but not for 32bit hash tables.  The
 "Quality problems" lead to less uniform distribution, i.e.  more collisions
 and worse performance, but are rarely related to real security attacks, just
 the 2nd sanity AppendZeroes test against `\0` invariance is security relevant.
+
+Tabulation tables use a local deterministic generator matching the historical
+glibc sequence instead of the host C library's `rand()`. This preserves prior
+glibc results but changes results produced by other libc implementations, and
+does not modify the process-wide random state. Tabulation input words are
+decoded as little-endian, including on big-endian targets.
+
+SuperFastHash uses explicit little-endian reads and a fixed signed-byte tail,
+so its results do not depend on alignment or the compiler's `char` signedness.
+This changes its old output on targets where `char` was unsigned. ARMv6 CPUs,
+including the Raspberry Pi Model B, do not support NEON; build without
+`HAVE_NEON` on those machines.
+
+The corrected hash adapters serialize numeric results in little-endian byte
+order, and portable implementations decode little-endian words explicitly.
+This changes previous results on big-endian targets. SHA-1 now follows the
+word order on all platforms; its old Linux results used a nonstandard order,
+so the SHA-1 verification values and hash outputs have changed.
 
 The VHASH adapters respect the supplied length, use a fixed key with an
 effective seed, and zero-pad only the final NH block. Their verification values
@@ -551,16 +569,11 @@ Typical undefined behaviour (**UB**) problems:
 
 * Signed integer overflow
 
-  A simple type error, this hash needs to use unsigned integer types
-  internally, to avoid undefined and inconsistent behaviour.
-  i.e. SuperFastHash: signed integer overflow: -2147483641 + -113 cannot be represented in type 'int'
+  Hash implementations need unsigned integer types internally to avoid
+  undefined and inconsistent overflow behavior.
 
 * shift exponent overflow
 
   With: FNV1A_Totenschiff, pair\_multiply\_shift, sumhash32
   shift exponent 64 is too large for 64-bit type 'long unsigned int'
   PMurHash left-shifts 128 by 24 into int.
-
-* left shift of negative value
-
-  With: SuperFastHash left shift of -126
