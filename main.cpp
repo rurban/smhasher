@@ -636,10 +636,14 @@ HashInfo g_hashes[] =
 #endif
 #ifdef HAVE_INT64
 // improved MUM
+// the relaxed mir_hash reads native words, so it differs on big-endian by design.
+// mirhashstrict is the target-independent variant.
+#if !defined(__BYTE_ORDER__) || __BYTE_ORDER__ != __ORDER_BIG_ENDIAN__
 { mirhash_test,         64, MIR_VERIF,    "mirhash",            "mirhash", GOOD,
   {0x0, 0x5e74c778, 0xa521f17b, 0xe0ab70e3} /* 2^36 !! (plus all hi ranges) */ },
 { mirhash32low,         32, MIRLOW_VERIF, "mirhash32low",       "mirhash - lower 32bit", POOR,
   {0x0, 0x5e74c778, 0xa521f17b, 0xe0ab70e3 } /* !! */ },
+#endif
 { mirhashstrict_test,   64, 0x422A66FC,   "mirhashstrict",      "mirhashstrict (portable, 64-bit, little-endian)", GOOD,
   {0x7fcc747f} /* tested ok */ },
 { mirhashstrict32low,   32, 0xD50D1F09,   "mirhashstrict32low", "mirhashstrict - lower 32bit", POOR,

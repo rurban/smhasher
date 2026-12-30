@@ -2,6 +2,7 @@
 // Licensed under GPL-3.0
 // https://github.com/dosyago/floppsy
 #include <math.h>
+#include <string.h>
 #include "tifuhash.h"
 
 #ifndef M_PI
@@ -70,20 +71,25 @@ void tifuhash_64 ( const void * key, int len,
                    uint32_t seed, void * out )
 {
   const uint8_t * data = (const uint8_t *)key;
-  uint8_t buf [16];
-  double * state = (double*)buf;
-  uint32_t * state32 = (uint32_t*)buf;
+  double state[2];
   double seed32 = (double)seed;
 
   setup( state, seed32 );
   round( data, len, state );
 
-  uint32_t h[2];
-  
-  h[0] = state32[0] + state32[3];
-  h[1] = state32[1] + state32[2];
+  // the low and high 32 bits of the two doubles, independent of the byte order
+  uint64_t s[2];
+  memcpy( s, state, sizeof(s) );
 
-  ((uint32_t*)out)[0] = h[0];
-  ((uint32_t*)out)[1] = h[1];
+  uint32_t h[2];
+
+  h[0] = (uint32_t)s[0] + (uint32_t)(s[1] >> 32);
+  h[1] = (uint32_t)(s[0] >> 32) + (uint32_t)s[1];
+
+  uint8_t * o = (uint8_t *)out;
+  for( int i = 0; i < 4; i++ ) {
+    o[i]     = (uint8_t)(h[0] >> (8 * i));
+    o[i + 4] = (uint8_t)(h[1] >> (8 * i));
+  }
 } 
 
