@@ -21,11 +21,13 @@ constexpr int STATE64 = STATE >> 3;
 constexpr int HSTATE64 = STATE64 >> 1;
 constexpr int STATE64M = STATE64-1;
 constexpr int HSTATE64M = HSTATE64-1;
-alignas(uint64_t) uint8_t disco_c_buf[STATE] = {0};
+// The state is declared as uint64_t and only viewed as bytes, never the other
+// way round: typed access to a byte array is a strict-aliasing violation,
+// which gcc -O3 miscompiled.
+static uint64_t dcs[STATE64] = {0};
+static uint8_t *const dcs8 = (uint8_t *)dcs;
 constexpr uint64_t P = 0xFFFFFFFFFFFFFFFF - 58;
 constexpr uint64_t Q = UINT64_C(13166748625691186689);
-alignas(uint64_t) uint8_t *dcs8 = (uint8_t *)disco_c_buf;
-uint64_t *dcs = (uint64_t *)disco_c_buf;
 
 static inline uint64_t
 rot (uint64_t v, int n)
@@ -60,8 +62,9 @@ mix (const int A)
   dcs[B] *= Q;
 }
 
+// m8 may be unaligned, and may be the state itself
 static inline void
-round (const uint64_t *m64, const uint8_t *m8, int len)
+round (const uint8_t *m8, int len)
 {
   int index = 0;
   int sindex = 0;
@@ -70,8 +73,11 @@ round (const uint64_t *m64, const uint8_t *m8, int len)
 
   for (int Len = len >> 3; index < Len; index++)
     {
-      dcs[sindex] += rot (m64[index] + index + counter + 1, 23);
-      counter += ~m64[index] + 1;
+      uint64_t m;
+      memcpy (&m, m8 + 8 * index, 8);
+      dcs[sindex] += rot (m + index + counter + 1, 23);
+      memcpy (&m, m8 + 8 * index, 8);
+      counter += ~m + 1;
       switch (sindex)
         {
         case 1:
@@ -129,18 +135,8 @@ round (const uint64_t *m64, const uint8_t *m8, int len)
 void
 DISCoHAsH_512_64 (const void *key, int len, seed_t seed, void *out)
 {
-  int tempLen = len;
-  if (tempLen == 0)
-    {
-      tempLen = 1;
-    }
-  alignas (uint64_t) uint8_t *tempBuf = new uint8_t[tempLen];
   const uint8_t *key8Arr = (uint8_t *)key;
-
-  alignas (uint64_t) const uint8_t seedbuf[16] = { 0 };
-  const uint8_t *seed8Arr = (uint8_t *)seedbuf;
-  const uint64_t *seed64Arr = (uint64_t *)seedbuf;
-  uint32_t *seed32Arr = (uint32_t *)seedbuf;
+  uint32_t seed32Arr[4];
 
   // the cali number from the Matrix (1999)
   seed32Arr[0] = UINT32_C (0xc5550690);
@@ -159,12 +155,9 @@ DISCoHAsH_512_64 (const void *key, int len, seed_t seed, void *out)
   dcs[6] = UINT64_C (0xfaceb00cfacec0de);
   dcs[7] = UINT64_C (0xdeadc0dedeadbeef);
 
-  memcpy (tempBuf, key, len);
-  uint64_t *temp64 = reinterpret_cast<uint64_t *> (tempBuf);
-
-  round (temp64, key8Arr, len);
-  round (seed64Arr, seed8Arr, 16);
-  round (dcs, dcs8, STATE);
+  round (key8Arr, len);
+  round ((const uint8_t *)seed32Arr, 16);
+  round (dcs8, STATE);
 
   // 512-bit internal state 256-bit output
   uint64_t h[4] = { 0 }; // This will hold the final output
@@ -187,8 +180,6 @@ DISCoHAsH_512_64 (const void *key, int len, seed_t seed, void *out)
   */
 
   memcpy (out, h, sizeof (h) / 4); // divide by 4 as smhasher only uses 64 bits
-
-  delete[] tempBuf;
 }
 
 static bool DISCoHAsH_512_64_bad_seeds(std::vector<uint32_t> &seeds)
