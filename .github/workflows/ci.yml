@@ -22,13 +22,16 @@ jobs:
         fetch-depth: 1
         submodules: recursive
     - run: sudo apt-get update -y
+      if: ${{ !contains(matrix.CMAKE_ARGS, 'Debug') }}
     - run: sudo apt-get install -o Acquire::Retries=5 -y python3-z3
+      if: ${{ !contains(matrix.CMAKE_ARGS, 'Debug') }}
     - run: cmake ${{ matrix.CMAKE_ARGS }} -DGITHUB_ACTIONS=ON .
     - run: make -j4 VERBOSE=1
     - run: make -j4 test ARGS=-V
-    # collision prover: only the short z3 self test, the attacks need up to 2m each
+    # collision prover: only on the fast builds, and only the short z3 self test,
+    # the attacks need up to 2m each
     - run: python3 -m prover.smt
-      if: hashFiles('prover/smt.py') != ''
+      if: ${{ !contains(matrix.CMAKE_ARGS, 'Debug') }}
   aarch64:
     runs-on: ubuntu-latest
     steps:
