@@ -379,6 +379,11 @@ verified find that counts prints `*********FAIL*********`, and `testquality.pl` 
 `Prover` in the quality problems of that hash. `collision_prover.py --table` prints the
 results as a table, `--list` the registered attacks, `--selftest` is run by `ctest`.
 
+It needs Python 3 and, for the generic SMT fall-back attacks (SipHash, wyhash preimage),
+the z3 Python bindings: `apt install python3-z3` or `pip install z3-solver`. Without z3
+those attacks are reported as `SKIP z3 not installed`; all other attacks still run.
+`python3 -m prover.smt` is a short self test of the z3 part.
+
 "Automatic" is meant per hash family: each family in `prover/fam_*.py` inverts the
 bijective steps of the hash algebraically (multiplication by an odd constant, xorshift,
 rotation, addition), or uses meet in the middle, linear algebra or lattice reduction

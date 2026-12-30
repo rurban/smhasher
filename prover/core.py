@@ -44,6 +44,10 @@ class Timeout(Exception):
     """Raised by Context.check() when the soft deadline of an attack has passed."""
 
 
+class Unavailable(Exception):
+    """Raised when an attack cannot run at all (e.g. z3 is not installed): reported as SKIP, never as 'not found'."""
+
+
 # ---------------------------------------------------------------------------
 # registry
 # ---------------------------------------------------------------------------
@@ -296,6 +300,8 @@ def run_worker(name, goal, budget):
             out["why"] = "attack found nothing"
         else:
             out = {"status": "found", "finding": f.to_json()}
+    except Unavailable as e:
+        out = {"status": "skipped", "why": str(e)}
     except Timeout:
         out["why"] = "soft deadline"
     except MemoryError:
@@ -342,6 +348,9 @@ def run_attack(name, goal, native, timeout=DEFAULT_TIMEOUT, seed=0):
     res.seconds = d.get("seconds", res.seconds)
     if d["status"] == "error":
         res.status, res.why = "REJECTED", d["why"]
+        return res
+    if d["status"] == "skipped":
+        res.status, res.why = "SKIPPED", d["why"]
         return res
     if d["status"] != "found":
         res.why = d.get("why", "")
@@ -394,6 +403,8 @@ def line(res):
             res.finding.work or res.method)
     if res.status == "REJECTED":
         return "Prover %s %s: REJECTED %s" % (res.hash, g, res.why)
+    if res.status == "SKIPPED":
+        return "Prover %s %s: SKIP %s" % (res.hash, g, res.why)
     if res.why == "not attempted":
         return "Prover %s %s: NOTATTEMPTED (argued infeasible, see docstring: %s)" % (res.hash, g, res.reason)
     if res.why in ("timeout", "soft deadline"):

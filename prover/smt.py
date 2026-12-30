@@ -16,8 +16,9 @@ arithmetic on both (>> is a logical shift, + - * wrap). So the same function is
     f = smt.solve_collision(model, nbytes=8, ctx=ctx, seeds=(0, 1, 2))                 # -> Finding | None
 
 Both honour `ctx.left()` (the z3 timeout is set to what is left of the attack's budget minus a small margin),
-re-compute the answer with the concrete model before returning it, and return None when z3 is missing, the
+re-compute the answer with the concrete model before returning it, and return None when the
 problem is unsatisfiable, or the solver gives up (the reason stays in `smt.last_status`);
+when z3 is missing they raise core.Unavailable, which the harness prints as 'SKIP z3 not installed';
 with raise_timeout=True a solver that gave up raises core.Timeout instead, which the harness prints as 'not found (2 min)'.
 Optional `constraints=lambda key: [...]` fixes bytes of the key, e.g. `[key.bytes[0].eq(0x41), key.u(4, 4).eq(7)]`,
 which is how a family narrows the search to a key shape it understands (length, pinned words, ...).
@@ -36,7 +37,7 @@ Run `python -m prover.smt` for a self test (the z3 part is skipped when z3 is mi
 import math
 import time
 
-from .core import Finding, Timeout
+from .core import Finding, Timeout, Unavailable
 
 try:                                    # optional dependency
     import z3
@@ -47,6 +48,11 @@ HAVE_Z3 = z3 is not None
 WORK_RATE = 1e8                         # hash evaluations per second charged to the solver (generous)
 MARGIN_S = 3.0                          # seconds kept back from ctx.left() for model extraction and the caller
 last_status = ""                        # why the last solve_* returned None / what it did
+
+
+def _need_z3():
+    if z3 is None:
+        raise Unavailable("z3 not installed (apt install python3-z3 or pip install z3-solver)")
 
 
 def _mask(w):
@@ -251,9 +257,7 @@ def solve_preimage(model_fn, target, nbytes, timeout_s=None, ctx=None, seed=0, b
     """A key of `nbytes` bytes with model(key, seed) == target (bytes in memory order, or an int), or None.
     bits: digest width (default 8*len(target) for bytes)."""
     global last_status
-    if z3 is None:
-        last_status = "z3 not installed"
-        return None
+    _need_z3()
     if bits is None:
         bits = 8 * len(target) if isinstance(target, (bytes, bytearray)) else 64
     tv = _as_int(target) & _mask(bits)
@@ -286,9 +290,7 @@ def solve_collision(model_fn, nbytes, timeout_s=None, ctx=None, seeds=(0,), bits
     `constraints(k1, k2)` may restrict both keys. With several seeds the result is a candidate for a
     seed-independent collision; the harness re-checks it natively on 16+ seeds."""
     global last_status
-    if z3 is None:
-        last_status = "z3 not installed"
-        return None
+    _need_z3()
     n1, n2 = (nbytes, nbytes) if isinstance(nbytes, int) else nbytes
     t0 = time.monotonic()
     budget = _budget(ctx, timeout_s)
