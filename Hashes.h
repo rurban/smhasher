@@ -18,18 +18,18 @@
 #include "hashtron.h"
 
 inline void hashtron_test(const void *key, int len, uint32_t seed, void *out) {
-  uint32_t value = hashtron_string(key, (size_t)len, seed);
-  memcpy(out, &value, sizeof(value));
+  const uint32_t value = hashtron_string(key, (size_t)len, seed);
+  for (unsigned i = 0; i < 4; ++i) ((uint8_t *)out)[i] = (uint8_t)(value >> (8 * i));
 }
 #include "fxhash.h"
 
 inline void fxhash32_test(const void *key, int len, uint32_t seed, void *out) {
-  uint32_t hash = fxhash32(key, (size_t)len, seed);
-  memcpy(out, &hash, sizeof(hash));
+  const uint32_t hash = fxhash32(key, (size_t)len, seed);
+  for (unsigned i = 0; i < 4; ++i) ((uint8_t *)out)[i] = (uint8_t)(hash >> (8 * i));
 }
 inline void fxhash64_test(const void *key, int len, uint32_t seed, void *out) {
-  uint64_t hash = fxhash64(key, (size_t)len, seed);
-  memcpy(out, &hash, sizeof(hash));
+  const uint64_t hash = fxhash64(key, (size_t)len, seed);
+  for (unsigned i = 0; i < 8; ++i) ((uint8_t *)out)[i] = (uint8_t)(hash >> (8 * i));
 }
 
 // Scalar pfHash results are serialized as little-endian bytes.

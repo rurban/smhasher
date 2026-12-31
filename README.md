@@ -262,8 +262,9 @@ as in Go, so distinct binary inputs can collide before the hash mixing step.
 
 `fxhash32` and `fxhash64` are C++ ports of the Rust `fxhash` 0.2.1 byte
 hashers. Seed zero matches the Rust default; other seeds initialize the
-internal state directly as an SMHasher extension. Their word loads use native
-byte order, so results can differ across endianness.
+internal state directly as an SMHasher extension. Words are loaded
+little-endian and the result is stored little-endian, so results do not depend
+on the endianness of the target.
 
 The sortable table variants:
 

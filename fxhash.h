@@ -27,12 +27,22 @@
 #include <stddef.h>
 #include <string.h>
 
+// Words are loaded as little-endian, the byte order of the Rust crate on x86.
+static inline uint32_t fx_load32(const uint8_t *p)
+{
+  return (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+}
+
+static inline uint64_t fx_load64(const uint8_t *p)
+{
+  return (uint64_t)fx_load32(p) | ((uint64_t)fx_load32(p + 4) << 32);
+}
+
 static inline uint32_t fxhash32(const void *key, size_t len, uint32_t hash)
 {
   const uint8_t *p = (const uint8_t *)key;
   while (len >= 4) {
-    uint32_t word;
-    memcpy(&word, p, 4);
+    const uint32_t word = fx_load32(p);
     hash = ((hash << 5) | (hash >> 27)) ^ word;
     hash *= UINT32_C(0x27220a95);
     p += 4; len -= 4;
@@ -47,14 +57,12 @@ static inline uint64_t fxhash64(const void *key, size_t len, uint64_t hash)
 {
   const uint8_t *p = (const uint8_t *)key;
   while (len >= 8) {
-    uint64_t word;
-    memcpy(&word, p, 8);
+    const uint64_t word = fx_load64(p);
     hash = (((hash << 5) | (hash >> 59)) ^ word) * UINT64_C(0x517cc1b727220a95);
     p += 8; len -= 8;
   }
   if (len >= 4) {
-    uint32_t word;
-    memcpy(&word, p, 4);
+    const uint32_t word = fx_load32(p);
     hash = (((hash << 5) | (hash >> 59)) ^ word) * UINT64_C(0x517cc1b727220a95);
     p += 4; len -= 4;
   }
