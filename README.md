@@ -253,6 +253,9 @@ SMhasher
 The a5hash table entry records an older version; the executable includes
 a5hash 5.25 and its 32-bit (little-endian targets only), 128-bit, and low-64-bit-of-128 variants.
 
+The komihash table entry records an older version; the executable includes
+komihash 5.34 (same digests as 5.26: verification value 0x8157FF6D).
+
 The sortable table variants:
 
 * **[Default AMD Ryzen 5 3350G 3.6GHz](https://rurban.github.io/smhasher/doc/table.html)**

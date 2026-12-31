@@ -785,7 +785,7 @@ HashInfo g_hashes[] =
 { khashv32_test,        32, 0xB69DF8EB, "k-hashv32",      khashv32_desc, GOOD, {}},
 { khashv64_test,        64, 0xA6B7E55B, "k-hashv64",      khashv64_desc, GOOD, {}},
 #endif
-{ komihash_test,        64, 0x8157FF6D, "komihash",    "komihash 5.26", GOOD, {} },
+{ komihash_test,        64, 0x8157FF6D, "komihash",    "komihash 5.34", GOOD, {} },
 { a5hash_test,          64, 0xADDE79B3, "a5hash",       "a5hash 5.25", GOOD, {} },
 #if !(defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)
 { a5hash32_test,        32, 0xA948D11B, "a5hash32",     "a5hash32 5.25", GOOD, {} },
