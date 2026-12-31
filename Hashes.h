@@ -1402,7 +1402,7 @@ inline void komihash_test ( const void * key, int len, unsigned seed, void * out
 #include "a5hash/a5hash.h"
 #if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
 // A5Hash's upstream byte loads are native-endian. This LE variant follows
-// a5hash 5.13, Copyright (c) 2025 Aleksey Vaneev, under the MIT license:
+// a5hash 5.25, Copyright (c) 2025 Aleksey Vaneev, under the MIT license:
 // Permission is hereby granted, free of charge, to any person obtaining a
 // copy of this software and associated documentation files (the "Software"),
 // to deal in the Software without restriction, including without limitation
@@ -1427,28 +1427,30 @@ static inline uint64_t sm_a5_hash_le(const uint8_t *p, size_t len, uint64_t seed
   uint64_t val01 = UINT64_C(0x5555555555555555), val10 = UINT64_C(0xAAAAAAAAAAAAAAAA);
   uint64_t s1 = UINT64_C(0x243F6A8885A308D3) ^ len;
   uint64_t s2 = UINT64_C(0x452821E638D01377) ^ len;
-  uint64_t a = 0, b = 0;
   a5hash_impl::a5hash_umul128(s2 ^ (seed & val10), s1 ^ (seed & val01), &s1, &s2);
-  val10 ^= s2;
   if (len > 16) {
     val01 ^= s1;
+    val10 ^= s2;
     do {
-      a5hash_impl::a5hash_umul128(sm_a5_load_le(p, 8) ^ s1, sm_a5_load_le(p + 8, 8) ^ s2, &s1, &s2);
+      a5hash_impl::a5hash_umul128((sm_a5_load_le(p, 4) << 32) ^ sm_a5_load_le(p + 4, 4) ^ s1,
+                                  (sm_a5_load_le(p + 8, 4) << 32) ^ sm_a5_load_le(p + 12, 4) ^ s2,
+                                  &s1, &s2);
       len -= 16; p += 16; s1 += val01; s2 += val10;
     } while (len > 16);
-    a = sm_a5_load_le(p + len - 16, 8);
-    b = sm_a5_load_le(p + len - 8, 8);
-  } else if (len > 3) {
-    const uint8_t *last = p + len - 4;
-    const size_t offset = (len >> 3) * 4;
-    a = (sm_a5_load_le(p, 4) << 32) | sm_a5_load_le(last, 4);
-    b = (sm_a5_load_le(p + offset, 4) << 32) | sm_a5_load_le(last - offset, 4);
-  } else {
-    a = sm_a5_load_le(p, (unsigned)len);
   }
-  a5hash_impl::a5hash_umul128(a ^ s1, b ^ s2, &s1, &s2);
-  a5hash_impl::a5hash_umul128(val01 ^ s1, s2, &a, &b);
-  return a ^ b;
+  if (len > 3) {
+    const uint8_t *last = p + len - 4;
+    const size_t mo = len >> 3;
+    s1 ^= (sm_a5_load_le(p, 4) << 32) | sm_a5_load_le(last, 4);
+    s2 ^= (sm_a5_load_le(p + mo * 4, 4) << 32) | sm_a5_load_le(last - mo * 4, 4);
+  } else if (len > 0) {
+    s1 ^= p[0];
+    if (len > 1) s1 ^= (uint64_t)p[1] << 8;
+    if (len > 2) s1 ^= (uint64_t)p[2] << 16;
+  }
+  a5hash_impl::a5hash_umul128(s1, s2, &s1, &s2);
+  a5hash_impl::a5hash_umul128(val01 ^ s1, s2, &s1, &s2);
+  return s1 ^ s2;
 }
 #endif
 // objsize: 429a40 - 429bdf: 415
@@ -1460,6 +1462,27 @@ inline void a5hash_test ( const void * key, int len, unsigned seed, void * out )
   sm_store64(out, a5hash ((const uint8_t *)key, (size_t)len, (uint64_t)seed));
 #endif
 }
+
+// a5hash32 and a5hash128 read native-endian words; no little-endian variant on big-endian.
+#if !(defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)
+inline void a5hash32_test ( const void * key, int len, unsigned seed, void * out )
+{
+  sm_store32(out, a5hash32(key, (size_t)len, seed));
+}
+
+inline void a5hash128_test ( const void * key, int len, unsigned seed, void * out )
+{
+  uint64_t hi;
+  const uint64_t lo = a5hash128(key, (size_t)len, seed, &hi);
+  sm_store64(out, lo);
+  sm_store64((uint8_t *)out + 8, hi);
+}
+
+inline void a5hash128_64_test ( const void * key, int len, unsigned seed, void * out )
+{
+  sm_store64(out, a5hash128(key, (size_t)len, seed, NULL));
+}
+#endif
 
 // objsize: 408dd0 - 4090ae: 734
 #include "mx3/mx3.h"
