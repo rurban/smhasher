@@ -17,8 +17,9 @@
 #include <stdio.h>
 #include <math.h>
 
-// Avalanche fails if a bit is biased by more than 1%
-#define AVALANCHE_FAIL 0.01
+// Avalanche fails if a random hash would show a bit bias this large
+// less than once in 2^PVALUE_FAIL_BITS tests, see PValue.h.
+#include "PValue.h"
 
 void PrintAvalancheDiagram ( int x, int y, int reps, double scale, int * bins );
 double maxBias ( std::vector<int> & counts, int reps );
@@ -117,7 +118,16 @@ bool AvalancheTest ( pfHash hash, const int reps, bool verbose )
 
   printf(" worst bias is %f%%", b * 100.0);
 
-  if(b > AVALANCHE_FAIL)
+  // The worst bin of keybits*hashbits bins, each a bit that flips with
+  // probability 1/2: how likely is a random hash to show a bin this far off?
+  int worstCount = reps / 2;
+  for (size_t i = 0; i < bins.size(); i++)
+    if (abs(2 * bins[i] - reps) > abs(2 * worstCount - reps)) worstCount = bins[i];
+  const double log2p = PValueCorrect(Log2BinomialBias((double)reps, (double)worstCount),
+                                     (double)bins.size());
+  PrintP(log2p);
+
+  if(PBits(log2p) >= PVALUE_FAIL_BITS)
   {
     printf(" !!!!!");
     result = false;

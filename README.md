@@ -358,6 +358,25 @@ required. Cross-compilation also requires `-DSMHASHER_RUST_TARGET=<triple>`.
 `blake3` and `blake3_64` use the standard unseeded Rust digest, so they ignore
 SMHasher's seed. The C and Rust implementations use separate linked libraries.
 
+Pass/fail statistics
+--------------------
+
+Collision, distribution and avalanche tests do not use fixed ratio or bias
+cutoffs. Each result is turned into the probability that a random hash would be
+at least that bad: a Poisson tail for collision counts, a binomial tail for the
+worst avalanche bit, a chi-square bound for the bit window distribution, each
+corrected for the number of widths, windows or bits looked at. A test fails if
+that probability is below 2^-20, so a narrow hash with a few extra collisions is
+not a failure and a wide hash with a single collision is. Remarkable results
+print `(p=2^-N)`. See `PValue.h`; `ctest -R PValue` checks the formulas.
+
+Every keyset is also analyzed a second time under `---Analyzing differential
+distribution (XOR of adjacent hashes)`: the XOR of the hashes of consecutive keys
+has to look as random as the hashes. This catches hashes which map related keys
+to related hashes, for example wyhash on keys of zeroes of different length
+(73 instead of 4.9 collisions in the high 32 bits).
+The `doc/*.txt` logs and the quality columns were produced before this change.
+
 Columns
 -------
 

@@ -119,7 +119,7 @@ bool TestSecret ( const HashInfo* info, const uint64_t secret ) {
       else
         hashes.push_back(h);
     }
-    if (!TestHashList(hashes, false, true, false, false, false, false)) {
+    if (!TestHashList(hashes, false, true, false, false, false, false, false, false)) {
       printf("Bad seed 0x%08" PRIx64 " for len %d confirmed ", secret, len);
       printf("=> hashes: ");
       for (hashtype x : hashes) {
@@ -168,7 +168,7 @@ void TestSecretRangeThread ( const HashInfo* info, const uint64_t hi,
         hashes.push_back(h);
       }
     }
-    if (!TestHashList(hashes, false, true, false, false, false, false)) {
+    if (!TestHashList(hashes, false, true, false, false, false, false, false, false)) {
       fails++;
       printf("Bad seed 0x%08" PRIx64 "\n", seed);
       if (fails < 32) // don't print too many lines
@@ -637,7 +637,7 @@ bool WindowedKeyTest ( hashfunc<hashtype> hash, int windowbits,
     printf("Window at %3d - ",j);
     result &= TestHashList(hashes, drawDiagram, testCollision, testDistribution,
                            /* do not test high/low bits (to not clobber the screen) */
-                           false, false);
+                           false, false, true, false, false);
     //printf("\n");
   }
 

@@ -12,6 +12,8 @@
 #include <stdio.h>     // for printf
 #include <assert.h>
 
+#include "PValue.h"
+
 bool Seed_init (HashInfo *info, size_t seed);
 bool Hash_Seed_init (pfHash hash, size_t seed);
 double calcScore ( const int * bins, const int bincount, const int ballcount );
@@ -270,19 +272,9 @@ bool CountLowbitsCollisions ( std::vector<hashtype> & revhashes, int nbLBits)
   if (ratio > 0.98 && collcount != (int)expected)
     printf(" (%i)", collcount - (int)expected);
 
-  // low estimation values are too inaccurate
-  if (expected >= 0.1 && expected <= 10.0)
-    {
-      if (ratio > 4.0)
-        {
-          printf(" !!!!!\n");
-          return false;
-        }
-      else if (ratio > 2.0)
-        printf(" !");
-    }
-  // allow expected 0.3 and actual 1
-  else if (ratio > 2.0 && collcount > 1)
+  const double log2p = Log2PoissonTail(expected, collcount);
+  PrintP(log2p);
+  if (PBits(log2p) >= PVALUE_FAIL_BITS)
   {
     printf(" !!!!!\n");
     return false;
@@ -322,19 +314,9 @@ bool CountHighbitsCollisions ( std::vector<hashtype> & hashes, int nbHBits)
   if (ratio > 0.98 && collcount != (int)expected)
     printf(" (%i)", collcount - (int)expected);
 
-  // low estimation values are too inaccurate
-  if (expected >= 0.1 && expected <= 10.0)
-    {
-      if (ratio > 4.0)
-        {
-          printf(" !!!!!\n");
-          return false;
-        }
-      else if (ratio > 2.0)
-        printf(" !");
-    }
-  // allow expected 0.3 and actual 1
-  else if (ratio > 2.0 && collcount > 1)
+  const double log2p = Log2PoissonTail(expected, collcount);
+  PrintP(log2p);
+  if (PBits(log2p) >= PVALUE_FAIL_BITS)
   {
     printf(" !!!!!\n");
     return false;
@@ -403,7 +385,8 @@ bool TestLowbitsCollisions ( std::vector<hashtype> & revhashes)
 
   printf("Testing collisions (low  %2i-%2i bits) - ", minBits, maxBits);
   double maxCollDev = 0.0;
-  int maxCollDevBits = 0;
+  double worstLog2p = 0.0;
+  int maxCollDevBits = minBits;
   int maxCollDevNb = 0;
   double maxCollDevExp = 1.0;
 
@@ -411,19 +394,23 @@ bool TestLowbitsCollisions ( std::vector<hashtype> & revhashes)
       int    const nbColls = CountNbCollisions(revhashes, b);
       double const expected = EstimateNbCollisions(nbH, b);
       assert(expected > 0.0);
-      double const dev = (double)nbColls / expected;
-      if (dev > maxCollDev) {
-          maxCollDev = dev;
+      double const log2p = Log2PoissonTail(expected, nbColls);
+      if (log2p < worstLog2p || maxCollDevNb == 0) {
+          worstLog2p = log2p;
+          maxCollDev = (double)nbColls / expected;
           maxCollDevBits = b;
           maxCollDevNb = nbColls;
           maxCollDevExp = expected;
       }
   }
+  // this is the worst of all widths, count how many were looked at
+  worstLog2p = PValueCorrect(worstLog2p, maxBits - minBits + 1);
 
   printf("Worst is %2i bits: %2i/%2i (%.2fx)",
         maxCollDevBits, maxCollDevNb, (int)maxCollDevExp, maxCollDev);
+  PrintP(worstLog2p);
 
-  if (maxCollDev > 2.0) {
+  if (PBits(worstLog2p) >= PVALUE_FAIL_BITS) {
     printf(" !!!!!\n");
     return false;
   }
@@ -444,7 +431,8 @@ bool TestHighbitsCollisions ( std::vector<hashtype> & hashes)
 
   printf("Testing collisions (high %2i-%2i bits) - ", minBits, maxBits);
   double maxCollDev = 0.0;
-  int maxCollDevBits = 0;
+  double worstLog2p = 0.0;
+  int maxCollDevBits = minBits;
   int maxCollDevNb = 0;
   double maxCollDevExp = 1.0;
 
@@ -452,19 +440,23 @@ bool TestHighbitsCollisions ( std::vector<hashtype> & hashes)
       int    const nbColls = CountNbCollisions(hashes, b);
       double const expected = EstimateNbCollisions(nbH, b);
       assert(expected > 0.0);
-      double const dev = (double)nbColls / expected;
-      if (dev > maxCollDev) {
-          maxCollDev = dev;
+      double const log2p = Log2PoissonTail(expected, nbColls);
+      if (log2p < worstLog2p || maxCollDevNb == 0) {
+          worstLog2p = log2p;
+          maxCollDev = (double)nbColls / expected;
           maxCollDevBits = b;
           maxCollDevNb = nbColls;
           maxCollDevExp = expected;
       }
   }
+  // this is the worst of all widths, count how many were looked at
+  worstLog2p = PValueCorrect(worstLog2p, maxBits - minBits + 1);
 
   printf("Worst is %2i bits: %2i/%2i (%.2fx)",
         maxCollDevBits, maxCollDevNb, (int)maxCollDevExp, maxCollDev);
+  PrintP(worstLog2p);
 
-  if (maxCollDev > 2.0) {
+  if (PBits(worstLog2p) >= PVALUE_FAIL_BITS) {
     printf(" !!!!!\n");
     return false;
   }
@@ -514,8 +506,10 @@ bool TestDistribution ( std::vector<hashtype> & hashes, bool drawDiagram )
   bins.resize(1 << maxwidth);
 
   double worst = 0;
+  double worstLog2p = 0;
   int worstStart = -1;
   int worstWidth = -1;
+  int ntests = 0;
 
   for(int start = 0; start < hashbits; start++)
   {
@@ -544,9 +538,21 @@ bool TestDistribution ( std::vector<hashtype> & hashes, bool drawDiagram )
 
       if(drawDiagram) plot(n);
 
-      if(n > worst)
+      // chi-square statistic of the bins against a uniform distribution
+      const double expectedPerBin = double(hashes.size()) / double(bincount);
+      double x2 = 0.0;
+      for(int i = 0; i < bincount; i++)
+      {
+        const double d = double(bins[i]) - expectedPerBin;
+        x2 += d * d;
+      }
+      x2 /= expectedPerBin;
+      const double log2p = Log2ChiSquareTail(x2, bincount - 1);
+
+      if(worstStart == -1 || log2p < worstLog2p)
       {
         worst = n;
+        worstLog2p = log2p;
         worstStart = start;
         worstWidth = width;
       }
@@ -567,13 +573,18 @@ bool TestDistribution ( std::vector<hashtype> & hashes, bool drawDiagram )
 
   double pct = worst * 100.0;
 
+  // the worst of ntests windows was picked
+  ntests = hashbits * (maxwidth - minwidth + 1);
+  worstLog2p = PValueCorrect(worstLog2p, ntests);
+
   if (worstStart == -1)
       printf("Worst bias is                               - %.3f%%",
               pct);
   else
       printf("Worst bias is the %2d-bit window at bit %2d - %.3f%%",
          worstWidth, worstStart, pct);
-  if(pct >= 1.0) {
+  PrintP(worstLog2p);
+  if(PBits(worstLog2p) >= PVALUE_FAIL_BITS) {
     printf(" !!!!!\n");
     return false;
   }
@@ -619,9 +630,23 @@ bool TestHashList ( std::vector<hashtype> & hashes, bool drawDiagram,
                     bool testCollision = true, bool testDist = true,
                     /* next two for WindowedKeyTest: */
                     bool testHighBits = true, bool testLowBits = true,
-                    bool verbose = true, bool nofail = false)
+                    bool verbose = true, bool nofail = false,
+                    /* also analyze the XOR of adjacent hashes */
+                    bool testDiff = true)
 {
   bool result = true;
+
+  // The XOR of the hashes of neighbouring keys of a keyset must look as random
+  // as the hashes themselves. A hash which maps related keys to hashes with
+  // related differences fails here even if its hashes do not collide. This
+  // needs the keys' order, which the collision test below destroys.
+  std::vector<hashtype> diffs;
+  if (testDiff && (testCollision || testDist) && hashes.size() > 1)
+  {
+    diffs.resize(hashes.size() - 1);
+    for (size_t i = 0; i + 1 < hashes.size(); i++)
+      diffs[i] = hashes[i] ^ hashes[i + 1];
+  }
 
   if (testCollision)
   {
@@ -642,57 +667,19 @@ bool TestHashList ( std::vector<hashtype> & hashes, bool drawDiagram,
         printf(" (%i)", collcount - i_expected);
     }
 
-    if (sizeof(hashtype) <= sizeof(uint32_t))
+    // Fail if a random hash would produce this many collisions (or more) less
+    // than once in 2^PVALUE_FAIL_BITS tests. This is one rule for all widths:
+    // any collision of a wide hash is improbable enough, while a few
+    // collisions of a narrow one are not.
+    const double log2p = Log2PoissonTail(expected, collcount);
+    if (verbose)
+      PrintP(log2p);
+    if (PBits(log2p) >= PVALUE_FAIL_BITS && !nofail)
     {
-      // fail with >= 2x expected collisions
-
-      // TODO - collision failure cutoff needs to be expressed as a standard deviation instead
-      // of a scale factor, otherwise we fail erroneously if there are a small expected number
-      // of collisions
-
-      // low estimation values are too inaccurate
-      if (expected >= 0.1 && expected <= 10.0)
-        {
-          ratio = ceil(ratio);
-          if (ceil(ratio) > 4.0 && !nofail)
-            {
-              printf(" !!!!!!\n");
-              return false;
-            }
-          else if (ceil(ratio) > 2.0)
-            printf(" !");
-        }
-      // allow expected 0.3 and actual 1
-      else if (ceil(ratio) > 2.0 && collcount > 1 && !nofail)
-        {
-          printf(" !!!!!\n");
-          return false;
-        }
-      // don't allow expected 0.0+epsilon and actual 1
-      else if (expected < 0.001 && collcount == 1 && !nofail)
-        {
-          printf(" !!!!\n");
-          return false;
-        }
-    }
-    else
-    {
-      // For all hashes larger than 32 bits, _any_ collisions are a failure.
-      if (collcount > 0 && expected < 1.0 && !nofail)
-      {
-        printf(" !!!!!");
-        result = false;
-        if(drawDiagram)
-          {
-            PrintCollisions(collisions);
-            //printf("Mapping collisions\n");
-            //CollisionMap<uint128_t,ByteVec> cmap;
-            //CollisionCallback<uint128_t> c2(hash,collisions,cmap);
-            ////TwoBytesKeygen(20,c2);
-            //printf("Dumping collisions\n");
-            //DumpCollisionMap(cmap);
-          }
-      }
+      printf(" !!!!!");
+      result = false;
+      if(drawDiagram)
+        PrintCollisions(collisions);
     }
 
     if (verbose) {
@@ -770,6 +757,14 @@ bool TestHashList ( std::vector<hashtype> & hashes, bool drawDiagram,
   if(testDist)
   {
     result &= TestDistribution(hashes,drawDiagram);
+  }
+
+  if (!diffs.empty())
+  {
+    if (verbose)
+      printf("---Analyzing differential distribution (XOR of adjacent hashes)\n");
+    result &= TestHashList(diffs, drawDiagram, testCollision, testDist, testHighBits,
+                           testLowBits, verbose, nofail, false);
   }
 
   return result;
