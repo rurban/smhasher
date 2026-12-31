@@ -56,6 +56,7 @@ sub classify {
   return "DiffDist"    if $e =~ /^DiffDist(?: bit \d+(?: w\. \d+ bits)?)?$/;
   return "MomentChi2"  if $e =~ /^Moment Chi2 [0-9.eE+]+ ?!?$/;
   return "BadSeeds"    if $e =~ /^(?:bad|broken) seed 0x[0-9a-f]+$/i;
+  return "BadSeeds"    if $e =~ /^[0-9a-f]{1,16}$/;    # a single seed found by the scan
   return "BadSeeds"    if $e =~ /^\d+ bad seeds$/;
   return "BadSeeds"    if $e =~ /^too many bad seeds$/;
   return "Avalanche"   if $e =~ /^Avalanche$/;
