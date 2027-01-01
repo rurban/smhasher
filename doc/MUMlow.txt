@@ -57,17 +57,6 @@ Average                                    35.952 cycles/hash
 Average, weighted by key length freq.      35.745 cycles/hash (using 93.0% of top-7m Tranco DNS names dataset)
 Average, weighted by key length freq.      33.858 cycles/hash (using 27.1% of startup-1M UMASH trace dataset)
 
-[[[ 'Hashmap' Speed Tests (when inlined) ]]]
-
-std::unordered_map
-Init std HashMapTest:     523.317 cycles/op (102401 inserts, 1% deletions)
-Running std HashMapTest:  346.369 cycles/op (7.3 stdv)
-
-greg7mdp/parallel-hashmap
-Init fast HashMapTest:    411.675 cycles/op (102401 inserts, 1% deletions)
-Running fast HashMapTest: 221.417 cycles/op (2.8 stdv)  ....... PASS
-
-
 [[[ Avalanche Tests ]]]
 
 Testing   24-bit keys ->  32-bit hashes, 300000 reps.......... worst bias is 0.632000%
@@ -75,7 +64,7 @@ Testing   32-bit keys ->  32-bit hashes, 300000 reps.......... worst bias is 0.6
 Testing   40-bit keys ->  32-bit hashes, 300000 reps.......... worst bias is 0.696667%
 Testing   48-bit keys ->  32-bit hashes, 300000 reps.......... worst bias is 0.664000%
 Testing   56-bit keys ->  32-bit hashes, 300000 reps.......... worst bias is 0.646000%
-Testing   64-bit keys ->  32-bit hashes, 300000 reps.......... worst bias is 0.802667%
+Testing   64-bit keys ->  32-bit hashes, 300000 reps.......... worst bias is 0.802667% (p=2^-5)
 Testing   72-bit keys ->  32-bit hashes, 300000 reps.......... worst bias is 0.739333%
 Testing   80-bit keys ->  32-bit hashes, 300000 reps.......... worst bias is 0.689333%
 Testing   96-bit keys ->  32-bit hashes, 300000 reps.......... worst bias is 0.632000%
@@ -89,61 +78,105 @@ Testing 1024-bit keys ->  32-bit hashes, 300000 reps.......... worst bias is 0.7
 
 Keyset 'Sparse' - 16-bit keys with up to 9 bits set - 50643 keys
 Testing collisions ( 32-bit) - Expected    0.3, actual      0 (0.00x)
-Testing collisions (high 19-25 bits) - Worst is 20 bits: 1200/1203 (1.00x)
-Testing collisions (low  19-25 bits) - Worst is 23 bits: 167/152 (1.09x)
-Testing distribution - Worst bias is the 13-bit window at bit 17 - 0.414%
+Testing collisions (high 19-25 bits) - Worst is 19 bits: 2358/2368 (1.00x)
+Testing collisions (low  19-25 bits) - Worst is 19 bits: 2439/2368 (1.03x)
+Testing distribution - Worst bias is the  8-bit window at bit  7 - 0.109%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.3, actual      0 (0.00x)
+Testing collisions (high 19-25 bits) - Worst is 24 bits: 88/76 (1.15x)
+Testing collisions (low  19-25 bits) - Worst is 21 bits: 632/606 (1.04x)
+Testing distribution - Worst bias is the 13-bit window at bit 17 - 0.914%
 
 Keyset 'Sparse' - 24-bit keys with up to 8 bits set - 1271626 keys
 Testing collisions ( 32-bit) - Expected  188.2, actual    179 (0.95x)
-Testing distribution - Worst bias is the 17-bit window at bit 23 - 0.080%
+Testing distribution - Worst bias is the 14-bit window at bit 27 - 0.039%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  188.2, actual    180 (0.96x)
+Testing distribution - Worst bias is the 17-bit window at bit 10 - 0.111%
 
 Keyset 'Sparse' - 32-bit keys with up to 7 bits set - 4514873 keys
 Testing collisions ( 32-bit) - Expected 2372.2, actual   2443 (1.03x) (71)
-Testing distribution - Worst bias is the 19-bit window at bit 16 - 0.045%
+Testing distribution - Worst bias is the 13-bit window at bit 16 - 0.007%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 2372.2, actual   2318 (0.98x)
+Testing distribution - Worst bias is the 15-bit window at bit 24 - 0.024%
 
 Keyset 'Sparse' - 40-bit keys with up to 6 bits set - 4598479 keys
 Testing collisions ( 32-bit) - Expected 2460.8, actual   2497 (1.01x) (37)
-Testing distribution - Worst bias is the 19-bit window at bit 13 - 0.050%
+Testing distribution - Worst bias is the 18-bit window at bit 14 - 0.039%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 2460.8, actual   2418 (0.98x) (-42)
+Testing distribution - Worst bias is the 11-bit window at bit 18 - 0.004%
 
 Keyset 'Sparse' - 48-bit keys with up to 6 bits set - 14196869 keys
 Testing collisions ( 32-bit) - Expected 23437.8, actual  23287 (0.99x) (-150)
-Testing distribution - Worst bias is the 20-bit window at bit  5 - 0.025%
+Testing distribution - Worst bias is the 18-bit window at bit 26 - 0.016%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 23437.8, actual  23532 (1.00x) (95)
+Testing distribution - Worst bias is the  9-bit window at bit  3 - 0.001%
 
 Keyset 'Sparse' - 56-bit keys with up to 5 bits set - 4216423 keys
 Testing collisions ( 32-bit) - Expected 2069.0, actual   2088 (1.01x) (20)
 Testing distribution - Worst bias is the 19-bit window at bit 30 - 0.064%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 2069.0, actual   2087 (1.01x) (19)
+Testing distribution - Worst bias is the 19-bit window at bit 10 - 0.068%
 
 Keyset 'Sparse' - 64-bit keys with up to 5 bits set - 8303633 keys
 Testing collisions ( 32-bit) - Expected 8021.7, actual   8109 (1.01x) (88)
-Testing distribution - Worst bias is the 20-bit window at bit 26 - 0.033%
+Testing distribution - Worst bias is the 12-bit window at bit 21 - 0.003%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 8021.7, actual   7902 (0.99x) (-119)
+Testing distribution - Worst bias is the 20-bit window at bit  2 - 0.047%
 
 Keyset 'Sparse' - 72-bit keys with up to 5 bits set - 15082603 keys
 Testing collisions ( 32-bit) - Expected 26451.8, actual  26362 (1.00x) (-89)
 Testing distribution - Worst bias is the 20-bit window at bit 31 - 0.026%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 26451.8, actual  26323 (1.00x) (-128)
+Testing distribution - Worst bias is the 20-bit window at bit  1 - 0.025%
 
 Keyset 'Sparse' - 96-bit keys with up to 4 bits set - 3469497 keys
 Testing collisions ( 32-bit) - Expected 1401.0, actual   1395 (1.00x) (-5)
-Testing distribution - Worst bias is the 19-bit window at bit  2 - 0.085%
+Testing distribution - Worst bias is the 18-bit window at bit  3 - 0.066%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 1401.0, actual   1398 (1.00x) (-2)
+Testing distribution - Worst bias is the 15-bit window at bit 30 - 0.016%
 
 Keyset 'Sparse' - 160-bit keys with up to 4 bits set - 26977161 keys
 Testing collisions ( 32-bit) - Expected 84546.1, actual  84357 (1.00x) (-189)
-Testing distribution - Worst bias is the 20-bit window at bit 23 - 0.012%
+Testing distribution - Worst bias is the 14-bit window at bit  5 - 0.002%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 84546.1, actual  83781 (0.99x) (-765)
+Testing distribution - Worst bias is the 14-bit window at bit 15 - 0.002%
 
 Keyset 'Sparse' - 256-bit keys with up to 3 bits set - 2796417 keys
 Testing collisions ( 32-bit) - Expected  910.2, actual    951 (1.04x) (41)
-Testing distribution - Worst bias is the 19-bit window at bit  1 - 0.040%
+Testing distribution - Worst bias is the 16-bit window at bit  1 - 0.038%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  910.2, actual    941 (1.03x) (31)
+Testing distribution - Worst bias is the 17-bit window at bit 28 - 0.060%
 
 Keyset 'Sparse' - 512-bit keys with up to 3 bits set - 22370049 keys
-Testing collisions ( 32-bit) - Expected 58155.4, actual  58649 (1.01x) (494)
-Testing distribution - Worst bias is the 20-bit window at bit 15 - 0.010%
+Testing collisions ( 32-bit) - Expected 58155.4, actual  58649 (1.01x) (494) (p=2^-5)
+Testing distribution - Worst bias is the  9-bit window at bit 23 - 0.000%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 58155.4, actual  57787 (0.99x) (-368)
+Testing distribution - Worst bias is the 12-bit window at bit  2 - 0.001%
 
 Keyset 'Sparse' - 1024-bit keys with up to 2 bits set - 524801 keys
 Testing collisions ( 32-bit) - Expected   32.1, actual     33 (1.03x) (1)
-Testing distribution - Worst bias is the 16-bit window at bit 16 - 0.140%
+Testing distribution - Worst bias is the 12-bit window at bit 11 - 0.042%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected   32.1, actual     24 (0.75x)
+Testing distribution - Worst bias is the 10-bit window at bit 28 - 0.028%
 
 Keyset 'Sparse' - 2048-bit keys with up to 2 bits set - 2098177 keys
 Testing collisions ( 32-bit) - Expected  512.4, actual    490 (0.96x)
-Testing distribution - Worst bias is the 18-bit window at bit 30 - 0.053%
+Testing distribution - Worst bias is the 10-bit window at bit 14 - 0.006%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  512.4, actual    526 (1.03x) (14)
+Testing distribution - Worst bias is the 16-bit window at bit 23 - 0.043%
 
 
 [[[ Keyset 'Permutation' Tests ]]]
@@ -151,91 +184,136 @@ Testing distribution - Worst bias is the 18-bit window at bit 30 - 0.053%
 Combination Lowbits Tests:
 Keyset 'Combination' - up to 7 blocks from a set of 8 - 2396744 keys
 Testing collisions ( 32-bit) - Expected  668.6, actual    655 (0.98x)
-Testing distribution - Worst bias is the 18-bit window at bit  4 - 0.055%
+Testing distribution - Worst bias is the 17-bit window at bit 23 - 0.049%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  668.6, actual    647 (0.97x)
+Testing distribution - Worst bias is the 16-bit window at bit  4 - 0.038%
 
 
 Combination Highbits Tests
 Keyset 'Combination' - up to 7 blocks from a set of 8 - 2396744 keys
 Testing collisions ( 32-bit) - Expected  668.6, actual    687 (1.03x) (19)
-Testing distribution - Worst bias is the 18-bit window at bit 26 - 0.049%
+Testing distribution - Worst bias is the  8-bit window at bit 14 - 0.003%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  668.6, actual    666 (1.00x) (-2)
+Testing distribution - Worst bias is the 10-bit window at bit 19 - 0.004%
 
 
 Combination Hi-Lo Tests:
 Keyset 'Combination' - up to 6 blocks from a set of 15 - 12204240 keys
 Testing collisions ( 32-bit) - Expected 17322.9, actual  17235 (0.99x) (-87)
-Testing distribution - Worst bias is the 20-bit window at bit 29 - 0.025%
+Testing distribution - Worst bias is the 16-bit window at bit  0 - 0.009%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 17322.9, actual  17512 (1.01x) (190)
+Testing distribution - Worst bias is the  8-bit window at bit 27 - 0.001%
 
 
-Combination 0x8000000 Tests:
+Combination 0x80000000 Tests:
 Keyset 'Combination' - up to 22 blocks from a set of 2 - 8388606 keys
 Testing collisions ( 32-bit) - Expected 8186.7, actual   8160 (1.00x) (-26)
-Testing distribution - Worst bias is the 20-bit window at bit 28 - 0.032%
+Testing distribution - Worst bias is the  8-bit window at bit 20 - 0.001%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 8186.7, actual   8064 (0.99x) (-122)
+Testing distribution - Worst bias is the 19-bit window at bit 22 - 0.026%
 
 
-Combination 0x0000001 Tests:
+Combination 0x00000001 Tests:
 Keyset 'Combination' - up to 22 blocks from a set of 2 - 8388606 keys
 Testing collisions ( 32-bit) - Expected 8186.7, actual   8032 (0.98x) (-154)
-Testing distribution - Worst bias is the 20-bit window at bit 12 - 0.037%
+Testing distribution - Worst bias is the  9-bit window at bit 18 - 0.001%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 8186.7, actual   8174 (1.00x) (-12)
+Testing distribution - Worst bias is the 10-bit window at bit 17 - 0.001%
 
 
-Combination 0x800000000000000 Tests:
+Combination 0x8000000000000000 Tests:
 Keyset 'Combination' - up to 22 blocks from a set of 2 - 8388606 keys
 Testing collisions ( 32-bit) - Expected 8186.7, actual   8307 (1.01x) (121)
-Testing distribution - Worst bias is the 20-bit window at bit 23 - 0.031%
+Testing distribution - Worst bias is the 12-bit window at bit 29 - 0.003%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 8186.7, actual   8284 (1.01x) (98)
+Testing distribution - Worst bias is the  8-bit window at bit  3 - 0.001%
 
 
-Combination 0x000000000000001 Tests:
+Combination 0x0000000000000001 Tests:
 Keyset 'Combination' - up to 22 blocks from a set of 2 - 8388606 keys
 Testing collisions ( 32-bit) - Expected 8186.7, actual   8159 (1.00x) (-27)
-Testing distribution - Worst bias is the 20-bit window at bit 11 - 0.039%
+Testing distribution - Worst bias is the 17-bit window at bit  1 - 0.021%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 8186.7, actual   8209 (1.00x) (23)
+Testing distribution - Worst bias is the 20-bit window at bit 20 - 0.045%
 
 
 Combination 16-bytes [0-1] Tests:
 Keyset 'Combination' - up to 22 blocks from a set of 2 - 8388606 keys
 Testing collisions ( 32-bit) - Expected 8186.7, actual   8109 (0.99x) (-77)
-Testing distribution - Worst bias is the 20-bit window at bit 23 - 0.037%
+Testing distribution - Worst bias is the 11-bit window at bit 15 - 0.003%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 8186.7, actual   8250 (1.01x) (64)
+Testing distribution - Worst bias is the 11-bit window at bit 27 - 0.002%
 
 
 Combination 16-bytes [0-last] Tests:
 Keyset 'Combination' - up to 22 blocks from a set of 2 - 8388606 keys
 Testing collisions ( 32-bit) - Expected 8186.7, actual   8114 (0.99x) (-72)
-Testing distribution - Worst bias is the 20-bit window at bit 17 - 0.028%
+Testing distribution - Worst bias is the 11-bit window at bit 22 - 0.002%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 8186.7, actual   8040 (0.98x) (-146)
+Testing distribution - Worst bias is the 13-bit window at bit 26 - 0.004%
 
 
 Combination 32-bytes [0-1] Tests:
 Keyset 'Combination' - up to 22 blocks from a set of 2 - 8388606 keys
 Testing collisions ( 32-bit) - Expected 8186.7, actual   8139 (0.99x) (-47)
-Testing distribution - Worst bias is the 20-bit window at bit  0 - 0.030%
+Testing distribution - Worst bias is the 15-bit window at bit  4 - 0.008%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 8186.7, actual   8322 (1.02x) (136)
+Testing distribution - Worst bias is the 16-bit window at bit  7 - 0.016%
 
 
 Combination 32-bytes [0-last] Tests:
 Keyset 'Combination' - up to 22 blocks from a set of 2 - 8388606 keys
 Testing collisions ( 32-bit) - Expected 8186.7, actual   8111 (0.99x) (-75)
-Testing distribution - Worst bias is the 20-bit window at bit  2 - 0.039%
+Testing distribution - Worst bias is the 11-bit window at bit 27 - 0.002%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 8186.7, actual   8291 (1.01x) (105)
+Testing distribution - Worst bias is the 15-bit window at bit 10 - 0.011%
 
 
 Combination 64-bytes [0-1] Tests:
 Keyset 'Combination' - up to 22 blocks from a set of 2 - 8388606 keys
 Testing collisions ( 32-bit) - Expected 8186.7, actual   7955 (0.97x)
-Testing distribution - Worst bias is the 20-bit window at bit  0 - 0.031%
+Testing distribution - Worst bias is the 13-bit window at bit 14 - 0.004%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 8186.7, actual   8045 (0.98x) (-141)
+Testing distribution - Worst bias is the 14-bit window at bit 10 - 0.007%
 
 
 Combination 64-bytes [0-last] Tests:
 Keyset 'Combination' - up to 22 blocks from a set of 2 - 8388606 keys
-Testing collisions ( 32-bit) - Expected 8186.7, actual   8357 (1.02x) (171)
-Testing distribution - Worst bias is the 20-bit window at bit 14 - 0.028%
+Testing collisions ( 32-bit) - Expected 8186.7, actual   8357 (1.02x) (171) (p=2^-5)
+Testing distribution - Worst bias is the 10-bit window at bit 14 - 0.002%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 8186.7, actual   8126 (0.99x) (-60)
+Testing distribution - Worst bias is the 14-bit window at bit 17 - 0.007%
 
 
 Combination 128-bytes [0-1] Tests:
 Keyset 'Combination' - up to 22 blocks from a set of 2 - 8388606 keys
-Testing collisions ( 32-bit) - Expected 8186.7, actual   8337 (1.02x) (151)
-Testing distribution - Worst bias is the 20-bit window at bit 28 - 0.032%
+Testing collisions ( 32-bit) - Expected 8186.7, actual   8337 (1.02x) (151) (p=2^-4)
+Testing distribution - Worst bias is the 12-bit window at bit  1 - 0.003%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 8186.7, actual   8187 (1.00x) (1)
+Testing distribution - Worst bias is the 14-bit window at bit 11 - 0.006%
 
 
 Combination 128-bytes [0-last] Tests:
 Keyset 'Combination' - up to 22 blocks from a set of 2 - 8388606 keys
 Testing collisions ( 32-bit) - Expected 8186.7, actual   8030 (0.98x) (-156)
 Testing distribution - Worst bias is the 18-bit window at bit 11 - 0.026%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 8186.7, actual   8118 (0.99x) (-68)
+Testing distribution - Worst bias is the 14-bit window at bit  6 - 0.008%
 
 
 [[[ Keyset 'Window' Tests ]]]
@@ -251,7 +329,7 @@ Window at   6 - Testing collisions ( 32-bit) - Expected  128.0, actual    111 (0
 Window at   7 - Testing collisions ( 32-bit) - Expected  128.0, actual    109 (0.85x)
 Window at   8 - Testing collisions ( 32-bit) - Expected  128.0, actual    117 (0.91x)
 Window at   9 - Testing collisions ( 32-bit) - Expected  128.0, actual    130 (1.02x) (3)
-Window at  10 - Testing collisions ( 32-bit) - Expected  128.0, actual    152 (1.19x) (25)
+Window at  10 - Testing collisions ( 32-bit) - Expected  128.0, actual    152 (1.19x) (25) (p=2^-5)
 Window at  11 - Testing collisions ( 32-bit) - Expected  128.0, actual    121 (0.95x)
 Window at  12 - Testing collisions ( 32-bit) - Expected  128.0, actual    114 (0.89x)
 Window at  13 - Testing collisions ( 32-bit) - Expected  128.0, actual    130 (1.02x) (3)
@@ -282,7 +360,7 @@ Window at  37 - Testing collisions ( 32-bit) - Expected  128.0, actual    130 (1
 Window at  38 - Testing collisions ( 32-bit) - Expected  128.0, actual    123 (0.96x)
 Window at  39 - Testing collisions ( 32-bit) - Expected  128.0, actual    137 (1.07x) (10)
 Window at  40 - Testing collisions ( 32-bit) - Expected  128.0, actual    145 (1.13x) (18)
-Window at  41 - Testing collisions ( 32-bit) - Expected  128.0, actual    160 (1.25x) (33)
+Window at  41 - Testing collisions ( 32-bit) - Expected  128.0, actual    160 (1.25x) (33) (p=2^-8)
 Window at  42 - Testing collisions ( 32-bit) - Expected  128.0, actual    134 (1.05x) (7)
 Window at  43 - Testing collisions ( 32-bit) - Expected  128.0, actual    118 (0.92x)
 Window at  44 - Testing collisions ( 32-bit) - Expected  128.0, actual    121 (0.95x)
@@ -305,8 +383,8 @@ Window at  60 - Testing collisions ( 32-bit) - Expected  128.0, actual    113 (0
 Window at  61 - Testing collisions ( 32-bit) - Expected  128.0, actual    136 (1.06x) (9)
 Window at  62 - Testing collisions ( 32-bit) - Expected  128.0, actual    141 (1.10x) (14)
 Window at  63 - Testing collisions ( 32-bit) - Expected  128.0, actual    134 (1.05x) (7)
-Window at  64 - Testing collisions ( 32-bit) - Expected  128.0, actual    161 (1.26x) (34)
-Window at  65 - Testing collisions ( 32-bit) - Expected  128.0, actual    153 (1.20x) (26)
+Window at  64 - Testing collisions ( 32-bit) - Expected  128.0, actual    161 (1.26x) (34) (p=2^-8)
+Window at  65 - Testing collisions ( 32-bit) - Expected  128.0, actual    153 (1.20x) (26) (p=2^-5)
 Window at  66 - Testing collisions ( 32-bit) - Expected  128.0, actual    127 (0.99x)
 Window at  67 - Testing collisions ( 32-bit) - Expected  128.0, actual    130 (1.02x) (3)
 Window at  68 - Testing collisions ( 32-bit) - Expected  128.0, actual    133 (1.04x) (6)
@@ -318,119 +396,165 @@ Window at  72 - Testing collisions ( 32-bit) - Expected  128.0, actual    134 (1
 [[[ Keyset 'Cyclic' Tests ]]]
 
 Keyset 'Cyclic' - 8 cycles of 4 bytes - 1000000 keys
-Testing collisions ( 32-bit) - Expected  116.4, actual    224 (1.92x) (108)
-Testing distribution - Worst bias is the 17-bit window at bit 30 - 0.116%
+Testing collisions ( 32-bit) - Expected  116.4, actual    224 (1.92x) (108) (p=2^-60) !!!!!
+Testing distribution - Worst bias is the 15-bit window at bit 19 - 0.077%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  116.4, actual    126 (1.08x) (10)
+Testing distribution - Worst bias is the 14-bit window at bit 18 - 0.049%
 
 Keyset 'Cyclic' - 8 cycles of 5 bytes - 1000000 keys
 Testing collisions ( 32-bit) - Expected  116.4, actual    126 (1.08x) (10)
 Testing distribution - Worst bias is the 17-bit window at bit 17 - 0.148%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  116.4, actual    104 (0.89x)
+Testing distribution - Worst bias is the 14-bit window at bit 14 - 0.059%
 
 Keyset 'Cyclic' - 8 cycles of 6 bytes - 1000000 keys
 Testing collisions ( 32-bit) - Expected  116.4, actual    122 (1.05x) (6)
 Testing distribution - Worst bias is the 17-bit window at bit  5 - 0.089%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  116.4, actual    104 (0.89x)
+Testing distribution - Worst bias is the 16-bit window at bit  4 - 0.090%
 
 Keyset 'Cyclic' - 8 cycles of 7 bytes - 1000000 keys
 Testing collisions ( 32-bit) - Expected  116.4, actual     99 (0.85x)
-Testing distribution - Worst bias is the 17-bit window at bit 10 - 0.091%
+Testing distribution - Worst bias is the  8-bit window at bit  1 - 0.008%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  116.4, actual    122 (1.05x) (6)
+Testing distribution - Worst bias is the 17-bit window at bit 31 - 0.120%
 
 Keyset 'Cyclic' - 8 cycles of 8 bytes - 1000000 keys
 Testing collisions ( 32-bit) - Expected  116.4, actual    121 (1.04x) (5)
-Testing distribution - Worst bias is the 17-bit window at bit  9 - 0.083%
+Testing distribution - Worst bias is the 13-bit window at bit 15 - 0.026%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  116.4, actual    113 (0.97x)
+Testing distribution - Worst bias is the 16-bit window at bit 28 - 0.092%
 
 Keyset 'Cyclic' - 8 cycles of 12 bytes - 1000000 keys
 Testing collisions ( 32-bit) - Expected  116.4, actual    133 (1.14x) (17)
-Testing distribution - Worst bias is the 17-bit window at bit 20 - 0.118%
+Testing distribution - Worst bias is the 13-bit window at bit  7 - 0.037%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  116.4, actual    115 (0.99x) (-1)
+Testing distribution - Worst bias is the  9-bit window at bit 24 - 0.006%
 
+*********FAIL*********
 
 [[[ Keyset 'TwoBytes' Tests ]]]
 
 Keyset 'TwoBytes' - up-to-4-byte keys, 652545 total keys
 Testing collisions ( 32-bit) - Expected   49.6, actual     45 (0.91x)
-Testing distribution - Worst bias is the 16-bit window at bit 23 - 0.110%
+Testing distribution - Worst bias is the 14-bit window at bit 12 - 0.066%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected   49.6, actual     44 (0.89x)
+Testing distribution - Worst bias is the 16-bit window at bit 29 - 0.157%
 
 Keyset 'TwoBytes' - up-to-8-byte keys, 5471025 total keys
 Testing collisions ( 32-bit) - Expected 3483.1, actual   3414 (0.98x) (-69)
-Testing distribution - Worst bias is the 20-bit window at bit 23 - 0.037%
+Testing distribution - Worst bias is the  9-bit window at bit 14 - 0.001%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 3483.1, actual   3495 (1.00x) (12)
+Testing distribution - Worst bias is the 18-bit window at bit 20 - 0.035%
 
 Keyset 'TwoBytes' - up-to-12-byte keys, 18616785 total keys
 Testing collisions ( 32-bit) - Expected 40289.5, actual  40240 (1.00x) (-49)
-Testing distribution - Worst bias is the 20-bit window at bit 18 - 0.021%
+Testing distribution - Worst bias is the 19-bit window at bit 18 - 0.016%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 40289.5, actual  40199 (1.00x) (-90)
+Testing distribution - Worst bias is the  9-bit window at bit 17 - 0.001%
 
 Keyset 'TwoBytes' - up-to-16-byte keys, 44251425 total keys
 Testing collisions ( 32-bit) - Expected 227182.3, actual 227396 (1.00x) (214)
-Testing distribution - Worst bias is the 20-bit window at bit 13 - 0.005%
+Testing distribution - Worst bias is the 11-bit window at bit  7 - 0.000%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 227182.2, actual 227514 (1.00x) (332)
+Testing distribution - Worst bias is the 19-bit window at bit 29 - 0.005%
 
 Keyset 'TwoBytes' - up-to-20-byte keys, 86536545 total keys
 Testing collisions ( 32-bit) - Expected 865959.1, actual 866103 (1.00x) (144)
 Testing distribution - Worst bias is the 20-bit window at bit 13 - 0.005%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 865959.0, actual 864992 (1.00x) (-967)
+Testing distribution - Worst bias is the 20-bit window at bit  3 - 0.004%
 
 Keyset 'TwoBytes' - up-to-24-byte keys, 149633745 total keys
 Testing collisions ( 32-bit) - Expected 2576560.5, actual 2577099 (1.00x) (539)
-Testing distribution - Worst bias is the 20-bit window at bit 13 - 0.002%
-
-
-[[[ MomentChi2 Tests ]]]
-
-Analyze hashes produced from a serie of linearly increasing numbers of 32-bit, using a step of 2 ... 
-Target values to approximate : 1391290.000000 - 686.666667 
-4 threads starting...  done
-Popcount 1 stats : 1391286.797754 - 687.253864
-Popcount 0 stats : 1391320.729049 - 687.395035
-MomentChi2 for bits 1 :  0.00746359 
-MomentChi2 for bits 0 :  0.687214 
-
-Derivative stats (transition from 2 consecutive values) : 
-Popcount 1 stats : 1391282.924407 - 687.271272
-Popcount 0 stats : 1391308.844202 - 687.310875
-MomentChi2 for deriv b1 :  0.0364383 
-MomentChi2 for deriv b0 :   0.25845 
-
-  Great 
+Testing distribution - Worst bias is the 12-bit window at bit 14 - 0.000%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 2576560.5, actual 2575883 (1.00x) (-677)
+Testing distribution - Worst bias is the 19-bit window at bit 28 - 0.002%
 
 
 [[[ Keyset 'Text' Tests ]]]
 
 Keyset 'Text' - keys of form "FooXXXXBar" - 14776336 keys
 Testing collisions ( 32-bit) - Expected 25389.0, actual  25459 (1.00x) (70)
-Testing distribution - Worst bias is the 20-bit window at bit 22 - 0.013%
+Testing distribution - Worst bias is the 14-bit window at bit 19 - 0.003%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 25389.0, actual  25380 (1.00x) (-9)
+Testing distribution - Worst bias is the 20-bit window at bit  3 - 0.026%
 
 Keyset 'Text' - keys of form "FooBarXXXX" - 14776336 keys
 Testing collisions ( 32-bit) - Expected 25389.0, actual  25189 (0.99x) (-200)
-Testing distribution - Worst bias is the 20-bit window at bit  8 - 0.013%
+Testing distribution - Worst bias is the 11-bit window at bit 24 - 0.001%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 25389.0, actual  25386 (1.00x) (-3)
+Testing distribution - Worst bias is the 18-bit window at bit  2 - 0.012%
 
 Keyset 'Text' - keys of form "XXXXFooBar" - 14776336 keys
 Testing collisions ( 32-bit) - Expected 25389.0, actual  25342 (1.00x) (-47)
 Testing distribution - Worst bias is the 20-bit window at bit 19 - 0.035%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 25389.0, actual  25420 (1.00x) (31)
+Testing distribution - Worst bias is the 10-bit window at bit  9 - 0.001%
 
 Keyset 'Words' - 4000000 random keys of len 6-16 from alnum charset
-Testing collisions ( 32-bit) - Expected 1862.1, actual   1960 (1.05x) (98)
+Testing collisions ( 32-bit) - Expected 1862.1, actual   1960 (1.05x) (98) (p=2^-6)
 Testing distribution - Worst bias is the 19-bit window at bit 14 - 0.099%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 1862.1, actual   1876 (1.01x) (14)
+Testing distribution - Worst bias is the 17-bit window at bit 10 - 0.037%
 
 Keyset 'Words' - 4000000 random keys of len 6-16 from password charset
 Testing collisions ( 32-bit) - Expected 1862.1, actual   1911 (1.03x) (49)
-Testing distribution - Worst bias is the 19-bit window at bit 12 - 0.049%
+Testing distribution - Worst bias is the 17-bit window at bit 13 - 0.033%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 1862.1, actual   1886 (1.01x) (24)
+Testing distribution - Worst bias is the 12-bit window at bit  1 - 0.008%
 
 Keyset 'Words' - 104334 dict words
 Testing collisions ( 32-bit) - Expected    1.3, actual      1 (0.79x)
-Testing collisions (high 20-28 bits) - Worst is 28 bits: 21/20 (1.04x)
-Testing collisions (low  20-28 bits) - Worst is 26 bits: 90/81 (1.11x)
-Testing distribution - Worst bias is the 14-bit window at bit  9 - 0.370%
+Testing collisions (high 20-28 bits) - Worst is 25 bits: 167/162 (1.03x)
+Testing collisions (low  20-28 bits) - Worst is 24 bits: 344/323 (1.06x)
+Testing distribution - Worst bias is the 13-bit window at bit  9 - 0.313%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    1.3, actual      1 (0.79x)
+Testing collisions (high 20-28 bits) - Worst is 27 bits: 45/40 (1.11x)
+Testing collisions (low  20-28 bits) - Worst is 20 bits: 5100/5022 (1.02x)
+Testing distribution - Worst bias is the 14-bit window at bit 15 - 0.373%
 
 
 [[[ Keyset 'Zeroes' Tests ]]]
 
 Keyset 'Zeroes' - 204800 keys
 Testing collisions ( 32-bit) - Expected    4.9, actual      4 (0.82x)
-Testing collisions (high 21-29 bits) - Worst is 29 bits: 48/39 (1.23x)
+Testing collisions (high 21-29 bits) - Worst is 27 bits: 179/156 (1.15x)
 Testing collisions (low  21-29 bits) - Worst is 28 bits: 95/78 (1.22x)
-Testing distribution - Worst bias is the 15-bit window at bit 27 - 0.138%
+Testing distribution - Worst bias is the  9-bit window at bit 10 - 0.032%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    4.9, actual      5 (1.02x) (1)
+Testing collisions (high 21-29 bits) - Worst is 24 bits: 1283/1244 (1.03x)
+Testing collisions (low  21-29 bits) - Worst is 29 bits: 49/39 (1.25x)
+Testing distribution - Worst bias is the  8-bit window at bit  8 - 0.028%
 
 
 [[[ Keyset 'Seed' Tests ]]]
 
 Keyset 'Seed' - 5000000 keys
 Testing collisions ( 32-bit) - Expected 2909.3, actual   2914 (1.00x) (5)
-Testing distribution - Worst bias is the 19-bit window at bit 15 - 0.047%
+Testing distribution - Worst bias is the 16-bit window at bit 16 - 0.020%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 2909.3, actual   2901 (1.00x) (-8)
+Testing distribution - Worst bias is the 11-bit window at bit 11 - 0.004%
 
 
 [[[ Keyset 'SeedSparse' Tests ]]]
@@ -454,16 +578,18 @@ Testing distribution - Worst bias is the 16-bit window at bit  0 - 16.887% (p=2^
 
 *********FAIL*********
 
-
 [[[ Keyset 'PerlinNoise' Tests ]]]
 
 Testing 16777216 coordinates (L2) : 
 Testing collisions ( 32-bit) - Expected 32725.4, actual  32641 (1.00x) (-84)
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 32725.4, actual  32782 (1.00x) (57)
 
 Testing AV variant, 128 count with 4 spacing, 4-12:
-Testing collisions ( 32-bit) - Expected 1116.2, actual 768720 (688.72x) (767604) !!!!!
+Testing collisions ( 32-bit) - Expected 1116.2, actual 768720 (688.72x) (767604) (p=2^-1000)
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected 1116.2, actual 576825 (516.80x) (575709) (p=2^-1000)
 
-*********FAIL*********
 
 [[[ Diff 'Differential' Tests ]]]
 
@@ -484,264 +610,472 @@ Testing 2796416 up-to-3-bit differentials in 256-bit keys -> 32 bit hashes.
 
 Testing bit 0
 Testing collisions ( 32-bit) - Expected  511.9, actual    514 (1.00x) (3)
-Testing distribution - Worst bias is the 18-bit window at bit  5 - 0.043%
+Testing distribution - Worst bias is the 16-bit window at bit 31 - 0.026%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    508 (0.99x) (-3)
+Testing distribution - Worst bias is the 18-bit window at bit 24 - 0.082%
 
 Testing bit 1
 Testing collisions ( 32-bit) - Expected  511.9, actual    494 (0.97x)
-Testing distribution - Worst bias is the 18-bit window at bit 21 - 0.080%
+Testing distribution - Worst bias is the  9-bit window at bit 16 - 0.004%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    547 (1.07x) (36)
+Testing distribution - Worst bias is the  8-bit window at bit 16 - 0.003%
 
 Testing bit 2
 Testing collisions ( 32-bit) - Expected  511.9, actual    499 (0.97x)
-Testing distribution - Worst bias is the 18-bit window at bit 25 - 0.064%
+Testing distribution - Worst bias is the 13-bit window at bit 23 - 0.016%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    507 (0.99x) (-4)
+Testing distribution - Worst bias is the  8-bit window at bit  1 - 0.003%
 
 Testing bit 3
 Testing collisions ( 32-bit) - Expected  511.9, actual    492 (0.96x)
-Testing distribution - Worst bias is the 18-bit window at bit 23 - 0.051%
+Testing distribution - Worst bias is the 14-bit window at bit  4 - 0.017%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    503 (0.98x) (-8)
+Testing distribution - Worst bias is the  9-bit window at bit 23 - 0.004%
 
 Testing bit 4
 Testing collisions ( 32-bit) - Expected  511.9, actual    537 (1.05x) (26)
-Testing distribution - Worst bias is the 18-bit window at bit 26 - 0.082%
+Testing distribution - Worst bias is the 14-bit window at bit 21 - 0.032%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    535 (1.05x) (24)
+Testing distribution - Worst bias is the 12-bit window at bit 12 - 0.009%
 
 Testing bit 5
 Testing collisions ( 32-bit) - Expected  511.9, actual    502 (0.98x) (-9)
 Testing distribution - Worst bias is the 18-bit window at bit 28 - 0.086%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    542 (1.06x) (31)
+Testing distribution - Worst bias is the 11-bit window at bit 20 - 0.009%
 
 Testing bit 6
 Testing collisions ( 32-bit) - Expected  511.9, actual    474 (0.93x)
-Testing distribution - Worst bias is the 18-bit window at bit 30 - 0.061%
+Testing distribution - Worst bias is the 13-bit window at bit 12 - 0.013%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    492 (0.96x)
+Testing distribution - Worst bias is the 11-bit window at bit 30 - 0.008%
 
 Testing bit 7
 Testing collisions ( 32-bit) - Expected  511.9, actual    524 (1.02x) (13)
-Testing distribution - Worst bias is the 18-bit window at bit 21 - 0.039%
+Testing distribution - Worst bias is the 11-bit window at bit  4 - 0.006%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    512 (1.00x) (1)
+Testing distribution - Worst bias is the 14-bit window at bit  4 - 0.023%
 
 Testing bit 8
 Testing collisions ( 32-bit) - Expected  511.9, actual    531 (1.04x) (20)
-Testing distribution - Worst bias is the 18-bit window at bit 14 - 0.043%
+Testing distribution - Worst bias is the 12-bit window at bit 29 - 0.012%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    531 (1.04x) (20)
+Testing distribution - Worst bias is the 16-bit window at bit 26 - 0.047%
 
 Testing bit 9
 Testing collisions ( 32-bit) - Expected  511.9, actual    479 (0.94x)
-Testing distribution - Worst bias is the 18-bit window at bit 30 - 0.069%
+Testing distribution - Worst bias is the 14-bit window at bit  2 - 0.024%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    539 (1.05x) (28)
+Testing distribution - Worst bias is the 16-bit window at bit  0 - 0.044%
 
 Testing bit 10
 Testing collisions ( 32-bit) - Expected  511.9, actual    506 (0.99x) (-5)
-Testing distribution - Worst bias is the 18-bit window at bit 24 - 0.063%
+Testing distribution - Worst bias is the 11-bit window at bit 31 - 0.013% (p=2^-4)
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    480 (0.94x)
+Testing distribution - Worst bias is the 18-bit window at bit 28 - 0.080%
 
 Testing bit 11
 Testing collisions ( 32-bit) - Expected  511.9, actual    506 (0.99x) (-5)
-Testing distribution - Worst bias is the 18-bit window at bit 26 - 0.069%
+Testing distribution - Worst bias is the  8-bit window at bit 18 - 0.004%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    511 (1.00x)
+Testing distribution - Worst bias is the 12-bit window at bit 30 - 0.015%
 
 Testing bit 12
 Testing collisions ( 32-bit) - Expected  511.9, actual    534 (1.04x) (23)
-Testing distribution - Worst bias is the 18-bit window at bit 24 - 0.052%
+Testing distribution - Worst bias is the 13-bit window at bit 20 - 0.013%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    533 (1.04x) (22)
+Testing distribution - Worst bias is the 14-bit window at bit 19 - 0.020%
 
 Testing bit 13
-Testing collisions ( 32-bit) - Expected  511.9, actual    569 (1.11x) (58)
-Testing distribution - Worst bias is the 18-bit window at bit 30 - 0.077%
+Testing collisions ( 32-bit) - Expected  511.9, actual    569 (1.11x) (58) (p=2^-7)
+Testing distribution - Worst bias is the 16-bit window at bit  0 - 0.046%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    544 (1.06x) (33)
+Testing distribution - Worst bias is the  8-bit window at bit 31 - 0.002%
 
 Testing bit 14
 Testing collisions ( 32-bit) - Expected  511.9, actual    509 (0.99x) (-2)
-Testing distribution - Worst bias is the 18-bit window at bit  2 - 0.080%
+Testing distribution - Worst bias is the  9-bit window at bit  9 - 0.004%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    538 (1.05x) (27)
+Testing distribution - Worst bias is the 18-bit window at bit 12 - 0.079%
 
 Testing bit 15
 Testing collisions ( 32-bit) - Expected  511.9, actual    497 (0.97x)
-Testing distribution - Worst bias is the 18-bit window at bit 30 - 0.066%
+Testing distribution - Worst bias is the 15-bit window at bit 15 - 0.039%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    520 (1.02x) (9)
+Testing distribution - Worst bias is the 14-bit window at bit  6 - 0.020%
 
 Testing bit 16
 Testing collisions ( 32-bit) - Expected  511.9, actual    499 (0.97x)
-Testing distribution - Worst bias is the 18-bit window at bit 23 - 0.097%
+Testing distribution - Worst bias is the 16-bit window at bit 24 - 0.049%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    510 (1.00x) (-1)
+Testing distribution - Worst bias is the 15-bit window at bit 21 - 0.035%
 
 Testing bit 17
 Testing collisions ( 32-bit) - Expected  511.9, actual    494 (0.97x)
-Testing distribution - Worst bias is the 17-bit window at bit 23 - 0.050%
+Testing distribution - Worst bias is the 11-bit window at bit  5 - 0.008%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    527 (1.03x) (16)
+Testing distribution - Worst bias is the 13-bit window at bit 24 - 0.012%
 
 Testing bit 18
 Testing collisions ( 32-bit) - Expected  511.9, actual    518 (1.01x) (7)
-Testing distribution - Worst bias is the 18-bit window at bit 29 - 0.084%
+Testing distribution - Worst bias is the 17-bit window at bit 30 - 0.069%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    511 (1.00x)
+Testing distribution - Worst bias is the 10-bit window at bit 26 - 0.006%
 
 Testing bit 19
 Testing collisions ( 32-bit) - Expected  511.9, actual    509 (0.99x) (-2)
-Testing distribution - Worst bias is the 17-bit window at bit 29 - 0.041%
+Testing distribution - Worst bias is the 10-bit window at bit 28 - 0.005%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    513 (1.00x) (2)
+Testing distribution - Worst bias is the 14-bit window at bit 25 - 0.024%
 
 Testing bit 20
 Testing collisions ( 32-bit) - Expected  511.9, actual    510 (1.00x) (-1)
 Testing distribution - Worst bias is the 18-bit window at bit  9 - 0.085%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    488 (0.95x)
+Testing distribution - Worst bias is the 10-bit window at bit  8 - 0.005%
 
 Testing bit 21
 Testing collisions ( 32-bit) - Expected  511.9, actual    532 (1.04x) (21)
-Testing distribution - Worst bias is the 18-bit window at bit 18 - 0.072%
+Testing distribution - Worst bias is the 15-bit window at bit  9 - 0.039%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    510 (1.00x) (-1)
+Testing distribution - Worst bias is the 18-bit window at bit 10 - 0.111%
 
 Testing bit 22
 Testing collisions ( 32-bit) - Expected  511.9, actual    486 (0.95x)
-Testing distribution - Worst bias is the 18-bit window at bit 16 - 0.053%
+Testing distribution - Worst bias is the  9-bit window at bit  1 - 0.005%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    537 (1.05x) (26)
+Testing distribution - Worst bias is the  8-bit window at bit  4 - 0.003%
 
 Testing bit 23
 Testing collisions ( 32-bit) - Expected  511.9, actual    524 (1.02x) (13)
-Testing distribution - Worst bias is the 18-bit window at bit  3 - 0.049%
+Testing distribution - Worst bias is the  8-bit window at bit 20 - 0.004%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    535 (1.05x) (24)
+Testing distribution - Worst bias is the 10-bit window at bit 29 - 0.006%
 
 Testing bit 24
 Testing collisions ( 32-bit) - Expected  511.9, actual    508 (0.99x) (-3)
-Testing distribution - Worst bias is the 18-bit window at bit 29 - 0.059%
+Testing distribution - Worst bias is the 14-bit window at bit  9 - 0.023%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    487 (0.95x)
+Testing distribution - Worst bias is the 17-bit window at bit 16 - 0.068%
 
 Testing bit 25
 Testing collisions ( 32-bit) - Expected  511.9, actual    510 (1.00x) (-1)
-Testing distribution - Worst bias is the 18-bit window at bit 27 - 0.061%
+Testing distribution - Worst bias is the 10-bit window at bit 28 - 0.007%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    521 (1.02x) (10)
+Testing distribution - Worst bias is the 15-bit window at bit  9 - 0.034%
 
 Testing bit 26
 Testing collisions ( 32-bit) - Expected  511.9, actual    526 (1.03x) (15)
-Testing distribution - Worst bias is the 18-bit window at bit  8 - 0.094%
+Testing distribution - Worst bias is the  8-bit window at bit 26 - 0.003%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    511 (1.00x)
+Testing distribution - Worst bias is the 16-bit window at bit 11 - 0.038%
 
 Testing bit 27
 Testing collisions ( 32-bit) - Expected  511.9, actual    477 (0.93x)
 Testing distribution - Worst bias is the 18-bit window at bit 16 - 0.081%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    517 (1.01x) (6)
+Testing distribution - Worst bias is the 17-bit window at bit  7 - 0.075%
 
 Testing bit 28
 Testing collisions ( 32-bit) - Expected  511.9, actual    533 (1.04x) (22)
-Testing distribution - Worst bias is the 18-bit window at bit 11 - 0.091%
+Testing distribution - Worst bias is the 17-bit window at bit  6 - 0.070%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    516 (1.01x) (5)
+Testing distribution - Worst bias is the  8-bit window at bit 23 - 0.004%
 
 Testing bit 29
 Testing collisions ( 32-bit) - Expected  511.9, actual    497 (0.97x)
-Testing distribution - Worst bias is the 18-bit window at bit  8 - 0.063%
+Testing distribution - Worst bias is the 15-bit window at bit 28 - 0.027%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    518 (1.01x) (7)
+Testing distribution - Worst bias is the 17-bit window at bit 28 - 0.055%
 
 Testing bit 30
 Testing collisions ( 32-bit) - Expected  511.9, actual    524 (1.02x) (13)
-Testing distribution - Worst bias is the 18-bit window at bit 26 - 0.095%
+Testing distribution - Worst bias is the 17-bit window at bit 26 - 0.086%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    483 (0.94x)
+Testing distribution - Worst bias is the 14-bit window at bit 18 - 0.021%
 
 Testing bit 31
 Testing collisions ( 32-bit) - Expected  511.9, actual    473 (0.92x)
-Testing distribution - Worst bias is the 18-bit window at bit 13 - 0.075%
+Testing distribution - Worst bias is the 10-bit window at bit 23 - 0.006%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    530 (1.04x) (19)
+Testing distribution - Worst bias is the  9-bit window at bit 23 - 0.003%
 
 Testing bit 32
 Testing collisions ( 32-bit) - Expected  511.9, actual    478 (0.93x)
-Testing distribution - Worst bias is the 18-bit window at bit 21 - 0.096%
+Testing distribution - Worst bias is the 17-bit window at bit 21 - 0.074%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    553 (1.08x) (42) (p=2^-4)
+Testing distribution - Worst bias is the 16-bit window at bit  2 - 0.043%
 
 Testing bit 33
 Testing collisions ( 32-bit) - Expected  511.9, actual    498 (0.97x)
-Testing distribution - Worst bias is the 17-bit window at bit 11 - 0.050%
+Testing distribution - Worst bias is the 10-bit window at bit 31 - 0.006%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    507 (0.99x) (-4)
+Testing distribution - Worst bias is the 12-bit window at bit 11 - 0.010%
 
 Testing bit 34
 Testing collisions ( 32-bit) - Expected  511.9, actual    512 (1.00x) (1)
-Testing distribution - Worst bias is the 18-bit window at bit  7 - 0.071%
+Testing distribution - Worst bias is the 13-bit window at bit 10 - 0.022%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    515 (1.01x) (4)
+Testing distribution - Worst bias is the 18-bit window at bit  6 - 0.083%
 
 Testing bit 35
 Testing collisions ( 32-bit) - Expected  511.9, actual    497 (0.97x)
-Testing distribution - Worst bias is the 18-bit window at bit 18 - 0.072%
+Testing distribution - Worst bias is the 13-bit window at bit 18 - 0.016%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    498 (0.97x)
+Testing distribution - Worst bias is the 16-bit window at bit  0 - 0.040%
 
 Testing bit 36
 Testing collisions ( 32-bit) - Expected  511.9, actual    525 (1.03x) (14)
-Testing distribution - Worst bias is the 18-bit window at bit 24 - 0.078%
+Testing distribution - Worst bias is the 16-bit window at bit  0 - 0.043%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    534 (1.04x) (23)
+Testing distribution - Worst bias is the 14-bit window at bit 26 - 0.026%
 
 Testing bit 37
 Testing collisions ( 32-bit) - Expected  511.9, actual    522 (1.02x) (11)
-Testing distribution - Worst bias is the 18-bit window at bit 14 - 0.053%
+Testing distribution - Worst bias is the 15-bit window at bit  8 - 0.030%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    551 (1.08x) (40) (p=2^-4)
+Testing distribution - Worst bias is the 16-bit window at bit  1 - 0.057%
 
 Testing bit 38
 Testing collisions ( 32-bit) - Expected  511.9, actual    513 (1.00x) (2)
-Testing distribution - Worst bias is the 18-bit window at bit 12 - 0.062%
+Testing distribution - Worst bias is the 10-bit window at bit 28 - 0.005%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    495 (0.97x)
+Testing distribution - Worst bias is the  9-bit window at bit 26 - 0.005%
 
 Testing bit 39
 Testing collisions ( 32-bit) - Expected  511.9, actual    492 (0.96x)
-Testing distribution - Worst bias is the 18-bit window at bit  5 - 0.074%
+Testing distribution - Worst bias is the  8-bit window at bit  9 - 0.003%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    485 (0.95x)
+Testing distribution - Worst bias is the 11-bit window at bit 25 - 0.008%
 
 Testing bit 40
-Testing collisions ( 32-bit) - Expected  511.9, actual    550 (1.07x) (39)
-Testing distribution - Worst bias is the 18-bit window at bit  6 - 0.083%
+Testing collisions ( 32-bit) - Expected  511.9, actual    550 (1.07x) (39) (p=2^-4)
+Testing distribution - Worst bias is the 15-bit window at bit  3 - 0.040%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    510 (1.00x) (-1)
+Testing distribution - Worst bias is the 17-bit window at bit 11 - 0.067%
 
 Testing bit 41
 Testing collisions ( 32-bit) - Expected  511.9, actual    485 (0.95x)
-Testing distribution - Worst bias is the 18-bit window at bit 24 - 0.053%
+Testing distribution - Worst bias is the 10-bit window at bit 26 - 0.006%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    560 (1.09x) (49) (p=2^-5)
+Testing distribution - Worst bias is the 18-bit window at bit 29 - 0.111%
 
 Testing bit 42
 Testing collisions ( 32-bit) - Expected  511.9, actual    535 (1.05x) (24)
-Testing distribution - Worst bias is the 17-bit window at bit 28 - 0.050%
+Testing distribution - Worst bias is the 16-bit window at bit 29 - 0.049%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    528 (1.03x) (17)
+Testing distribution - Worst bias is the  8-bit window at bit 21 - 0.003%
 
 Testing bit 43
 Testing collisions ( 32-bit) - Expected  511.9, actual    494 (0.97x)
-Testing distribution - Worst bias is the 18-bit window at bit  2 - 0.056%
+Testing distribution - Worst bias is the 12-bit window at bit 16 - 0.012%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    500 (0.98x)
+Testing distribution - Worst bias is the  8-bit window at bit 19 - 0.003%
 
 Testing bit 44
 Testing collisions ( 32-bit) - Expected  511.9, actual    500 (0.98x)
-Testing distribution - Worst bias is the 18-bit window at bit 28 - 0.051%
+Testing distribution - Worst bias is the 11-bit window at bit 16 - 0.008%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    497 (0.97x)
+Testing distribution - Worst bias is the 17-bit window at bit 11 - 0.064%
 
 Testing bit 45
 Testing collisions ( 32-bit) - Expected  511.9, actual    498 (0.97x)
-Testing distribution - Worst bias is the 18-bit window at bit  4 - 0.054%
+Testing distribution - Worst bias is the 10-bit window at bit  6 - 0.005%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    493 (0.96x)
+Testing distribution - Worst bias is the 16-bit window at bit 11 - 0.041%
 
 Testing bit 46
 Testing collisions ( 32-bit) - Expected  511.9, actual    508 (0.99x) (-3)
-Testing distribution - Worst bias is the 18-bit window at bit 11 - 0.073%
+Testing distribution - Worst bias is the 16-bit window at bit 30 - 0.043%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    485 (0.95x)
+Testing distribution - Worst bias is the 15-bit window at bit 17 - 0.040%
 
 Testing bit 47
 Testing collisions ( 32-bit) - Expected  511.9, actual    500 (0.98x)
 Testing distribution - Worst bias is the 18-bit window at bit 25 - 0.091%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    482 (0.94x)
+Testing distribution - Worst bias is the 15-bit window at bit 18 - 0.035%
 
 Testing bit 48
 Testing collisions ( 32-bit) - Expected  511.9, actual    504 (0.98x) (-7)
-Testing distribution - Worst bias is the 18-bit window at bit 10 - 0.063%
+Testing distribution - Worst bias is the 13-bit window at bit 28 - 0.015%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    520 (1.02x) (9)
+Testing distribution - Worst bias is the 10-bit window at bit  4 - 0.008%
 
 Testing bit 49
 Testing collisions ( 32-bit) - Expected  511.9, actual    477 (0.93x)
-Testing distribution - Worst bias is the 18-bit window at bit  5 - 0.044%
+Testing distribution - Worst bias is the 12-bit window at bit  2 - 0.011%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    558 (1.09x) (47) (p=2^-5)
+Testing distribution - Worst bias is the 17-bit window at bit  7 - 0.064%
 
 Testing bit 50
 Testing collisions ( 32-bit) - Expected  511.9, actual    534 (1.04x) (23)
-Testing distribution - Worst bias is the 18-bit window at bit 10 - 0.081%
+Testing distribution - Worst bias is the 14-bit window at bit 13 - 0.029%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    539 (1.05x) (28)
+Testing distribution - Worst bias is the 15-bit window at bit 24 - 0.032%
 
 Testing bit 51
 Testing collisions ( 32-bit) - Expected  511.9, actual    541 (1.06x) (30)
-Testing distribution - Worst bias is the 18-bit window at bit 20 - 0.072%
+Testing distribution - Worst bias is the 10-bit window at bit 22 - 0.007%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    519 (1.01x) (8)
+Testing distribution - Worst bias is the 17-bit window at bit  9 - 0.072%
 
 Testing bit 52
 Testing collisions ( 32-bit) - Expected  511.9, actual    514 (1.00x) (3)
-Testing distribution - Worst bias is the 18-bit window at bit  8 - 0.067%
+Testing distribution - Worst bias is the 13-bit window at bit 27 - 0.015%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    541 (1.06x) (30)
+Testing distribution - Worst bias is the 18-bit window at bit 26 - 0.101%
 
 Testing bit 53
 Testing collisions ( 32-bit) - Expected  511.9, actual    495 (0.97x)
-Testing distribution - Worst bias is the 18-bit window at bit 15 - 0.074%
+Testing distribution - Worst bias is the 16-bit window at bit 29 - 0.046%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    542 (1.06x) (31)
+Testing distribution - Worst bias is the  8-bit window at bit 19 - 0.003%
 
 Testing bit 54
 Testing collisions ( 32-bit) - Expected  511.9, actual    528 (1.03x) (17)
-Testing distribution - Worst bias is the 18-bit window at bit 15 - 0.065%
+Testing distribution - Worst bias is the 14-bit window at bit  3 - 0.025%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    514 (1.00x) (3)
+Testing distribution - Worst bias is the 17-bit window at bit  5 - 0.060%
 
 Testing bit 55
 Testing collisions ( 32-bit) - Expected  511.9, actual    534 (1.04x) (23)
-Testing distribution - Worst bias is the 18-bit window at bit  1 - 0.074%
+Testing distribution - Worst bias is the 13-bit window at bit 30 - 0.016%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    558 (1.09x) (47) (p=2^-5)
+Testing distribution - Worst bias is the 12-bit window at bit 23 - 0.011%
 
 Testing bit 56
-Testing collisions ( 32-bit) - Expected  511.9, actual    550 (1.07x) (39)
-Testing distribution - Worst bias is the 18-bit window at bit 31 - 0.081%
+Testing collisions ( 32-bit) - Expected  511.9, actual    550 (1.07x) (39) (p=2^-4)
+Testing distribution - Worst bias is the 12-bit window at bit 27 - 0.010%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    535 (1.05x) (24)
+Testing distribution - Worst bias is the 13-bit window at bit 14 - 0.016%
 
 Testing bit 57
 Testing collisions ( 32-bit) - Expected  511.9, actual    521 (1.02x) (10)
-Testing distribution - Worst bias is the 18-bit window at bit 23 - 0.075%
+Testing distribution - Worst bias is the 17-bit window at bit 14 - 0.060%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    478 (0.93x)
+Testing distribution - Worst bias is the  9-bit window at bit 23 - 0.003%
 
 Testing bit 58
 Testing collisions ( 32-bit) - Expected  511.9, actual    543 (1.06x) (32)
 Testing distribution - Worst bias is the 18-bit window at bit 19 - 0.091%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    535 (1.05x) (24)
+Testing distribution - Worst bias is the 11-bit window at bit  8 - 0.012%
 
 Testing bit 59
 Testing collisions ( 32-bit) - Expected  511.9, actual    470 (0.92x)
-Testing distribution - Worst bias is the 17-bit window at bit 27 - 0.057%
+Testing distribution - Worst bias is the 10-bit window at bit 19 - 0.008%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    501 (0.98x)
+Testing distribution - Worst bias is the  8-bit window at bit  8 - 0.003%
 
 Testing bit 60
 Testing collisions ( 32-bit) - Expected  511.9, actual    529 (1.03x) (18)
-Testing distribution - Worst bias is the 18-bit window at bit  0 - 0.079%
+Testing distribution - Worst bias is the 13-bit window at bit  6 - 0.026% (p=2^-4)
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    520 (1.02x) (9)
+Testing distribution - Worst bias is the 14-bit window at bit  6 - 0.020%
 
 Testing bit 61
 Testing collisions ( 32-bit) - Expected  511.9, actual    497 (0.97x)
-Testing distribution - Worst bias is the 18-bit window at bit 30 - 0.048%
+Testing distribution - Worst bias is the 13-bit window at bit  3 - 0.015%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    507 (0.99x) (-4)
+Testing distribution - Worst bias is the 17-bit window at bit 11 - 0.056%
 
 Testing bit 62
 Testing collisions ( 32-bit) - Expected  511.9, actual    497 (0.97x)
 Testing distribution - Worst bias is the 18-bit window at bit  7 - 0.062%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    515 (1.01x) (4)
+Testing distribution - Worst bias is the  8-bit window at bit 14 - 0.003%
 
 Testing bit 63
 Testing collisions ( 32-bit) - Expected  511.9, actual    515 (1.01x) (4)
-Testing distribution - Worst bias is the 18-bit window at bit 22 - 0.048%
+Testing distribution - Worst bias is the  9-bit window at bit 27 - 0.003%
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected  511.9, actual    514 (1.00x) (3)
+Testing distribution - Worst bias is the  8-bit window at bit  4 - 0.003%
 
 
-Input vcode 0x00000001, Output vcode 0x00000001, Result vcode 0x00000001
-Verification value is 0x00000001 - Testing took 1292.039101 seconds
--------------------------------------------------------------------------------
+[[[ MomentChi2 Tests ]]]
+
+Analyze hashes produced from a serie of linearly increasing numbers of 32-bit, using a step of 2 ... 
+Target values to approximate : 1391290.000000 - 686.666667 
+128 threads starting...  done
+Popcount 1 stats : 1391286.797754 - 687.253864
+Popcount 0 stats : 1391320.729049 - 687.395035
+MomentChi2 for bits 1 :  0.00746359 
+MomentChi2 for bits 0 :  0.687214 
+
+Derivative stats (transition from 2 consecutive values) : 
+Popcount 1 stats : 1391282.924407 - 687.271272
+Popcount 0 stats : 1391308.844202 - 687.310875
+MomentChi2 for deriv b1 :  0.0364383 
+MomentChi2 for deriv b0 :   0.25845 
+
+  Great 
+
+
 [[[ Prng Tests ]]]
 
 Skipping PRNG test; it is designed for hashes >= 64-bits
@@ -750,6 +1084,104 @@ Skipping PRNG test; it is designed for hashes >= 64-bits
 
 ...........
 Max bias 0.005648 - ( 34 :  20, 31)
+
+[[[ BadSeeds Tests ]]]
+
+Testing 5 internal bad seeds:
+0x11fb062a  !!!!!Bad seed 0x11fb062a for len 16 confirmed => hashes: 1382822208 1436649898 2601680774 3684603981 3684603981 3684603981  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      2 (572662306.13x) (2) (p=2^-57) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (429496729.60x) (1) (p=2^-28) !!!!!
+ !!!!!Bad seed 0x11fb062a for len 32 confirmed => hashes: 24533420 519258576 725188091 725188091 2537038230 3936370680  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+ !!!!!Bad seed 0x11fb062a for len 64 confirmed => hashes: 2369152417 3184558281 3437307594 3795367622 4129820048 4129820048  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+ !!!!!Bad seed 0x11fb062a for len 128 confirmed => hashes: 187698208 1893986759 2157288384 3527730861 3829194793 3829194793  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+0x3ca9411b  !!!!!Bad seed 0x3ca9411b for len 8 confirmed => hashes: 184583623 1559517247 1620518587 2891477223 2891477223 3723969636  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+ !!!!!Bad seed 0x3ca9411b for len 16 confirmed => hashes: 147492390 1210641376 1476523343 1476523343 1476523343 2943695062  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      2 (572662306.13x) (2) (p=2^-57) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (429496729.60x) (1) (p=2^-28) !!!!!
+ !!!!!Bad seed 0x3ca9411b for len 32 confirmed => hashes: 444509220 444509220 558167146 2084822762 2619138336 4005433082  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+ !!!!!Bad seed 0x3ca9411b for len 64 confirmed => hashes: 643289286 2588009887 3017181076 3216146527 3216146527 3565512582  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+ !!!!!Bad seed 0x3ca9411b for len 128 confirmed => hashes: 1071531110 1785210767 1785210767 2045872586 3003714793 3566889998  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+0x3edd9a7d  !!!!!Bad seed 0x3edd9a7d for len 16 confirmed => hashes: 1118990979 1118990979 2141100961 2404066367 3370815958 3370815958  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      2 (572662306.13x) (2) (p=2^-57) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (429496729.60x) (1) (p=2^-28) !!!!!
+ !!!!!Bad seed 0x3edd9a7d for len 32 confirmed => hashes: 315005082 315005082 341405249 3266078021 3335098532 3457291820  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+ !!!!!Bad seed 0x3edd9a7d for len 64 confirmed => hashes: 1495260473 2222173310 2222173310 2689132396 2806702105 3109462817  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+ !!!!!Bad seed 0x3edd9a7d for len 128 confirmed => hashes: 1177481525 1559586881 1700775116 3378277026 4190247840 4190247840  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+0x41f18860 
+Broken seed 0x41f18860 => 0 with key[16] of all 0 bytes confirmed => hash 0 !!!!
+ !!!!!Bad seed 0x41f18860 for len 16 confirmed => hashes: 0 0 550674377 606050591 1247391690 1904171292  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+ !!!!!Bad seed 0x41f18860 for len 32 confirmed => hashes: 1203099044 1372972106 2169454309 2169454309 4189976031 4252116975  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+ !!!!!Bad seed 0x41f18860 for len 64 confirmed => hashes: 207466285 1068530852 2657879510 3655327437 3695030708 3695030708  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+ !!!!!Bad seed 0x41f18860 for len 128 confirmed => hashes: 2554484100 2976442538 3532436735 3775685494 4051443541 4051443541  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+0x691457ba 
+Broken seed 0x691457ba => 0 with key[16] of all 0 bytes confirmed => hash 0 !!!!
+ !!!!!Bad seed 0x691457ba for len 16 confirmed => hashes: 0 0 727321827 1244129782 2272372253 4211456158  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+ !!!!!Bad seed 0x691457ba for len 32 confirmed => hashes: 744577231 1238228959 1238228959 1571872474 2162971539 3781062940  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+ !!!!!Bad seed 0x691457ba for len 64 confirmed => hashes: 1145305338 1229791109 1229791109 2046825311 2553527915 2983964250  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+ !!!!!Bad seed 0x691457ba for len 128 confirmed => hashes: 1118809493 1118809493 1196049406 1355967145 3084690276 3243020683  !!!!
+Testing collisions ( 32-bit) - Expected    0.0, actual      1 (286331153.07x) (1) (p=2^-28) !!!!!
+---Analyzing differential distribution (XOR of adjacent hashes)
+Testing collisions ( 32-bit) - Expected    0.0, actual      0 (0.00x)
+
+*********FAIL*********
+
+
+Input vcode 0x00000001, Output vcode 0x00000001, Result vcode 0x00000001
+Verification value is 0x00000001 - Testing took 1047.010154 seconds
 
 [[[ Collision Prover Tests ]]]
 
