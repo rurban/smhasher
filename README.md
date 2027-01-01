@@ -207,9 +207,9 @@ SMhasher
 | [SpookyV2_64](doc/SpookyV2_64.txt)            |     13401.13 |    56.18 | 246.33 (11)|2069 |                              |
 | [SpookyV2_128](doc/SpookyV2_128.txt)          |     12252.64 |    58.94 | 235.46 (2) |2069 |                              |
 | [ahash64](doc/ahash64.txt)                    |      9862.62 |    27.32 | 181.68 (1) | 412 | rust                       |
-| [xxh3](doc/xxh3.txt)                          |     14867.39 |    31.47 | 459.04 (1) | 744 | PerlinNoise, DiffDist bit 7 w. 36 bits |
+| [xxh3](doc/xxh3.txt)                          |     14867.39 |    31.47 | 459.04 (1) | 744 | PerlinNoise, DiffDist bit 7 w. 36 bits, SeedZeroes |
 | [xxh3low](doc/xxh3low.txt)                    |     14904.05 |    31.31 | 468.59 (1) | 756 | 5 bad seeds                  |
-| [xxh128](doc/xxh128.txt)                      |     12519.62 |    32.90 | 499.31 (3) |1012 | PerlinNoise                  |
+| [xxh128](doc/xxh128.txt)                      |     12519.62 |    32.90 | 499.31 (3) |1012 | PerlinNoise, SeedZeroes      |
 | [xxh128low](doc/xxh128low.txt)                |     15121.32 |    35.52 | 459.45 (1) |1012 | PerlinNoise                  |
 | [t1ha2_atonce](doc/t1ha2_atonce.txt)          |     14275.60 |    37.02 | 224.12 (2) | 660 |                              |
 | [t1ha2_atonce128](doc/t1ha2_atonce128.txt)    |     14059.85 |    56.44 | 251.53 (3) | 692 | LongNeighbors                |
@@ -218,15 +218,15 @@ SMhasher
 | [t1ha0_aes_avx2](doc/t1ha0_aes_avx2.txt)      |     56581.83 |    36.51 | 223.59 (1) | 628 | LongNeighbors, machine-specific (x64 AVX2) |
 | [wyhash32](doc/wyhash32.txt)                  |      2532.89 |    48.40 | 484.57 (1) | 426 | 4 bad and broken seeds, 32-bit |
 | [wyhash32low](doc/wyhash32low.txt)            |     23104.85 |    28.56 | 239.71 (4) | 532 | 5 bad seeds                  |
-| [wyhash](doc/wyhash.txt)                      |     22640.53 |    28.91 | 229.00 (2) | 532 | Prover                       |
+| [wyhash](doc/wyhash.txt)                      |     22640.53 |    28.91 | 229.00 (2) | 532 | Prover, SeedZeroes           |
 | [w1hash](doc/w1hash.txt)                      |     14208.56 |    26.85 | 221.76 (2) |1497 |                              |
 | [rapidhash](doc/rapidhash.txt)                |     21513.71 |    22.04 | 169.05 (29)| 487 |                              |
 | [rapidhashMicro](doc/rapidhashMicro.txt)      |     21513.71 |    22.04 | 169.05 (29)| 487 |                              |
 | [rapidhashNano](doc/rapidhashNano.txt)        |     21295.09 |    22.53 | 166.80 (31)| 782 |                              |
 | [umash32](doc/umash32.txt)                    |     24556.40 |    40.01 | 490.26 (33)|1530 | 6 bad seeds                  |
 | [umash32_hi](doc/umash32_hi.txt)              |     26601.23 |    42.25 | 484.02 (17)|1530 |                              |
-| [umash64](doc/umash64.txt)                    |     26628.37 |    39.87 | 502.33 (38)|1530 |                              |
-| [umash128](doc/umash128.txt)                  |     14523.56 |    43.73 | 475.12 (12)|1530 |                              |
+| [umash64](doc/umash64.txt)                    |     26628.37 |    39.87 | 502.33 (38)|1530 | SeedSparse                   |
+| [umash128](doc/umash128.txt)                  |     14523.56 |    43.73 | 475.12 (12)|1530 | SeedSparse                   |
 | [halftime_hash64](doc/halftime_hash64.txt)    |      4801.79 |    99.05 | 310.02 (2) | 444 |                              |
 | [halftime_hash128](doc/halftime_hash128.txt)  |     18220.34 |    94.31 | 307.50 (1) | 444 | UB overflow                  |
 | [halftime_hash256](doc/halftime_hash256.txt)  |     18249.32 |    97.56 | 322.85 (2) | 444 | UB overflow                  |
