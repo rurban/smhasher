@@ -438,6 +438,10 @@ inline void xxh3_test( const void * key, int len, uint32_t seed, void * out ) {
 }
 #endif
 
+inline void xxh3_wide( const void * key, int len, const uint64_t * seed, void * out ) {
+  sm_store64(out, (uint64_t) XXH3_64bits_withSeed(key, (size_t) len, seed[0]));
+}
+
 inline void xxh3low_test( const void * key, int len, uint32_t seed, void * out ) {
   // objsize 12d0-15b8: 744 + 1f50-1f5c: 756
   sm_store32(out, (uint32_t) XXH3_64bits_withSeed(key, (size_t) len, seed));
@@ -447,6 +451,12 @@ inline void xxh3low_test( const void * key, int len, uint32_t seed, void * out )
 inline void xxh128_test( const void * key, int len, uint32_t seed, void * out ) {
   // objsize 1f60-2354: 1012
   XXH128_hash_t result = XXH128(key, (size_t) len, seed);
+  sm_store64(out, result.low64);
+  sm_store64((uint8_t *)out + 8, result.high64);
+}
+
+inline void xxh128_wide( const void * key, int len, const uint64_t * seed, void * out ) {
+  XXH128_hash_t result = XXH128(key, (size_t) len, seed[0]);
   sm_store64(out, result.low64);
   sm_store64((uint8_t *)out + 8, result.high64);
 }
@@ -726,6 +736,9 @@ inline void wyhash32_test (const void * key, int len, uint32_t seed, void * out)
 inline void wyhash_test (const void * key, int len, uint32_t seed, void * out) {
   sm_store64(out, wyhash(key, (uint64_t)len, (uint64_t)seed, _wyp));
 }
+inline void wyhash_wide (const void * key, int len, const uint64_t * seed, void * out) {
+  sm_store64(out, wyhash(key, (uint64_t)len, seed[0], _wyp));
+}
 // objsize: 40da00-40dbda: 474
 inline void wyhash32low (const void * key, int len, uint32_t seed, void * out) {
   sm_store32(out, 0xFFFFFFFF & wyhash(key, (uint64_t)len, (uint64_t)seed, _wyp));
@@ -742,6 +755,10 @@ inline void w1hash_test (const void * key, int len, uint32_t seed, void * out) {
 // objsize: 515c-4e74: 744
 inline void rapidhash_test (const void * key, int len, uint32_t seed, void * out) {
   sm_store64(out, rapidhash_withSeed(key, (uint64_t)len, (uint64_t)seed));
+}
+
+inline void rapidhash_wide (const void * key, int len, const uint64_t * seed, void * out) {
+  sm_store64(out, rapidhash_withSeed(key, (uint64_t)len, seed[0]));
 }
 
 // objsize: 539c-515c: 576
@@ -1402,6 +1419,11 @@ inline void komihash_test ( const void * key, int len, unsigned seed, void * out
 #else
   sm_store64(out, komihash ((const uint8_t *)key, (size_t)len, (uint64_t)seed));
 #endif
+}
+
+inline void komihash_wide ( const void * key, int len, const uint64_t * seed, void * out )
+{
+  sm_store64(out, komihash ((const uint8_t *)key, (size_t)len, seed[0]));
 }
 
 #include "a5hash/a5hash.h"

@@ -917,43 +917,70 @@ bool SeedTest ( pfHash hash, size_t keycount, bool drawDiagram )
 }
 
 //-----------------------------------------------------------------------------
-// Keyset 'SeedSparse' and 'SeedZeroes' - the seed is the structured input.
-// Seeds are 32 bits wide. "Sparse" seeds have at most maxbits bits set, or at
-// most maxbits bits cleared (0, 1, 2, powers of two, 0xffffffff, ...), which
-// are the seeds real programs use. A hash must still mix these well.
+// Keysets 'SeedSparse' and 'SeedZeroes' - the seed is the structured input.
+// Hashes have 32 bit seeds, or 64 or 128 bit seeds if HashInfo::seedbits says
+// so. "Sparse" seeds have at most maxbits bits set, or at most maxbits bits
+// cleared (0, 1, 2, powers of two, all ones, ...), which are the seeds real
+// programs use. A hash must still mix these well.
 
-static void SparseSeeds ( int maxbits, std::vector<uint32_t> & seeds )
+struct WideSeed { uint64_t w[2]; };
+
+static void SparseSeeds ( int width, int maxbits, std::vector<WideSeed> & seeds )
 {
   for(int pass = 0; pass < 2; pass++)
   {
-    for(int b = 0; b <= maxbits; b++)
+    for(int k = 0; k <= maxbits; k++)
     {
-      if(b == 0)
-      {
-        seeds.push_back(pass ? 0xffffffffU : 0U);
-        continue;
-      }
-      // Gosper's hack: all 32 bit values with exactly b bits set
-      uint32_t v = (b == 32) ? 0xffffffffU : ((1U << b) - 1);
+      // all combinations of k bit positions out of width
+      std::vector<int> idx(k);
+      for(int i = 0; i < k; i++) idx[i] = i;
       while(true)
       {
-        seeds.push_back(pass ? ~v : v);
-        uint32_t t = v | (v - 1);
-        uint32_t w = (t + 1) | (((~t & -~t) - 1) >> (__builtin_ctz(v) + 1));
-        if(w <= v || (t + 1) == 0) break;
-        v = w;
+        WideSeed s = {{0, 0}};
+        for(int i = 0; i < k; i++) s.w[idx[i] / 64] |= UINT64_C(1) << (idx[i] % 64);
+        if(pass)
+        {
+          s.w[0] = ~s.w[0];
+          s.w[1] = ~s.w[1];
+          if(width < 64) s.w[0] &= (UINT64_C(1) << width) - 1;
+          if(width < 128) s.w[1] = 0;
+        }
+        seeds.push_back(s);
+
+        int i = k - 1;
+        while(i >= 0 && idx[i] == width - k + i) i--;
+        if(i < 0) break;
+        idx[i]++;
+        for(int j = i + 1; j < k; j++) idx[j] = idx[j-1] + 1;
       }
     }
   }
 }
 
-// One fixed text, hashed with every sparse seed.
-template < typename hashtype >
-bool SeedSparseTest ( pfHash hash, int maxbits, bool drawDiagram )
+static inline void SeededHash ( pfHash hash, const HashInfo * info, const void * key, int len,
+                                const WideSeed & s, void * out )
 {
-  std::vector<uint32_t> seeds;
-  SparseSeeds(maxbits, seeds);
-  printf("Keyset 'SeedSparse' - %zu seeds with up to %d bits set or cleared\n", seeds.size(), maxbits);
+  if(info->hashwide) info->hashwide(key, len, s.w, out);
+  else hash(key, len, (uint32_t)s.w[0], out);
+}
+
+static inline void SeedInit ( pfHash hash, const HashInfo * info, const WideSeed & s )
+{
+  // Wide seed hashes have no per-seed initialization
+  if(!info->hashwide) Hash_Seed_init(hash, s.w[0]);
+}
+
+// One fixed text, hashed with every sparse seed. The number of bits is chosen
+// so that the test stays about the same size for every seed width.
+template < typename hashtype >
+bool SeedSparseTest ( pfHash hash, const HashInfo * info, bool extra, bool drawDiagram )
+{
+  const int width = info->seedBits();
+  const int maxbits = (width == 32 ? 6 : width == 64 ? 4 : 3) + (extra ? 1 : 0);
+  std::vector<WideSeed> seeds;
+  SparseSeeds(width, maxbits, seeds);
+  printf("Keyset 'SeedSparse' - %zu %d-bit seeds with up to %d bits set or cleared\n",
+         seeds.size(), width, maxbits);
 
   const char text[] = "Sphinx of black quartz, judge my vow";
   const int len = (int)strlen(text);
@@ -961,8 +988,8 @@ bool SeedSparseTest ( pfHash hash, int maxbits, bool drawDiagram )
   std::vector<hashtype> hashes(seeds.size());
   for(size_t i = 0; i < seeds.size(); i++)
   {
-    Hash_Seed_init(hash, seeds[i]);
-    hash(text, len, seeds[i], &hashes[i]);
+    SeedInit(hash, info, seeds[i]);
+    SeededHash(hash, info, text, len, seeds[i], &hashes[i]);
   }
 
   bool result = TestHashList(hashes, drawDiagram);
@@ -974,22 +1001,27 @@ bool SeedSparseTest ( pfHash hash, int maxbits, bool drawDiagram )
 // There is no key data which could hide a seed or length that was merely
 // added or xored into the state.
 template < typename hashtype >
-bool SeedZeroesTest ( pfHash hash, int maxlen, int maxbits, bool drawDiagram )
+bool SeedZeroesTest ( pfHash hash, const HashInfo * info, bool extra, bool drawDiagram )
 {
-  std::vector<uint32_t> seeds;
-  SparseSeeds(maxbits, seeds);
+  const int width = info->seedBits();
+  const int maxbits = width == 32 ? (extra ? 3 : 2) : width == 64 ? 2 : 2;
+  const int maxlen = width == 32 ? (extra ? 1024 : 512)
+                   : width == 64 ? (extra ? 1024 : 256)
+                   :               (extra ? 512 : 64);
+  std::vector<WideSeed> seeds;
+  SparseSeeds(width, maxbits, seeds);
   const size_t count = seeds.size() * (size_t)maxlen;
-  printf("Keyset 'SeedZeroes' - %d all-zero keys of length 1..%d, %zu seeds with up to %d bits set or cleared, %zu hashes\n",
-         maxlen, maxlen, seeds.size(), maxbits, count);
+  printf("Keyset 'SeedZeroes' - all-zero keys of length 1..%d, %zu %d-bit seeds with up to %d bits set or cleared, %zu hashes\n",
+         maxlen, seeds.size(), width, maxbits, count);
 
   std::vector<uint8_t> zeros(maxlen, 0);
   std::vector<hashtype> hashes(count);
   size_t n = 0;
-  for(uint32_t seed : seeds)
+  for(const WideSeed & seed : seeds)
   {
-    Hash_Seed_init(hash, seed);
+    SeedInit(hash, info, seed);
     for(int len = 1; len <= maxlen; len++)
-      hash(&zeros[0], len, seed, &hashes[n++]);
+      SeededHash(hash, info, &zeros[0], len, seed, &hashes[n++]);
   }
 
   bool result = TestHashList(hashes, drawDiagram);

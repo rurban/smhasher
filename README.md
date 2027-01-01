@@ -377,13 +377,22 @@ to related hashes, for example wyhash on keys of zeroes of different length
 (73 instead of 4.9 collisions in the high 32 bits).
 The `doc/*.txt` logs and the quality columns were produced before this change.
 
-`--test=SeedSparse` and `--test=SeedZeroes` test the seed as the structured input. Seeds are
-32 bits wide. `SeedSparse` hashes one fixed text with every seed that has at most 6 bits
-set or at most 6 bits cleared (2.3 million seeds; 7 bits with `--extra`). `SeedZeroes`
-hashes all-zero keys of length 1 to 512 with every seed of at most 2 bits set or cleared
-(up to length 1024 and 3 bits with `--extra`). A hash where a short seed or length is only
-added or xored into the state, so that different (seed, length) pairs collide, fails
-here. Hashes which ignore the seed fail both tests.
+`--test=SeedSparse` and `--test=SeedZeroes` test the seed as the structured input.
+`SeedSparse` hashes one fixed text with every seed that has at most k bits set or at most
+k bits cleared. `SeedZeroes` hashes all-zero keys of length 1 to N with every seed of at
+most 2 bits set or cleared. A hash where a short seed or length is only added or xored
+into the state, so that different (seed, length) pairs collide, fails here. Hashes which
+ignore the seed fail both tests.
+
+Hashes have 32 bit seeds by default. A hash with a wider seed sets `seedbits` (64 or 128)
+in its `HashInfo` and provides `hashwide(key, len, const uint64_t *seed, out)`, and these
+tests then use seeds of that width: k is 6, 4 and 3 for 32, 64 and 128 bit seeds (one more
+with `--extra`), and N is 512, 256 and 64 (1024, 1024 and 512 with `--extra`). The wide entry
+point must give the same result as the 32-bit one for 32-bit seeds, which is checked by
+`VerifyAll`. Wide seeds so far: wyhash, komihash, xxh3, xxh128 and rapidhash (64 bit), and umash
+(128 bit: the per-call seed and the seed of the derived parameters). UMASH fails SeedSparse because its
+64-bit per-call seed is only used modulo 2^61-1, so that for example the seeds
+0x200002 and 0x4000000000200000 give the same hash.
 
 Columns
 -------

@@ -52,6 +52,30 @@ bool VerificationTest ( HashInfo* info, bool verbose )
 
   //----------
 
+  // A wide-seed entry point must agree with the 32-bit one for 32-bit seeds. The
+  // 128-bit seeds of umash are { per-call seed, seed of the parameters }, and
+  // the 32-bit entry point uses its seed for both.
+  if (info->hashwide) {
+    static const uint32_t seeds[] = { 0, 1, 0x12345678, 0xffffffff };
+    alignas(16) uint8_t buf[64] = {};
+    for (int i = 0; i < 64; i++) buf[i] = (uint8_t)(i * 37 + 1);
+    for (uint32_t seed : seeds) {
+      for (int len = 0; len <= 64; len++) {
+        alignas(16) uint8_t o1[64] = {}, o2[64] = {};
+        const uint64_t wide[2] = { seed, seed };
+        Hash_Seed_init(hash, seed);
+        hash(buf, len, seed, o1);
+        info->hashwide(buf, len, wide, o2);
+        if (memcmp(o1, o2, hashbits / 8)) {
+          if (verbose)
+            printf("Wide seed entry point differs from the 32-bit one (seed 0x%08x, len %d) ....... \x1b[31mFAIL!\x1b[39m\n",
+                   seed, len);
+          return false;
+        }
+      }
+    }
+  }
+
   if (expected != verification) {
     if (!expected) {
       if (verbose)

@@ -55,6 +55,12 @@ void MixVCode ( const void * blob, int len );
 typedef void (*pfHash)(const void *blob, const int len, const uint32_t seed,
                        void *out);
 
+// Hashes with a seed wider than 32 bits also provide this entry point. The
+// seed is an array of 64-bit words: one word for a 64-bit seed, two for a
+// 128-bit seed. The 32-bit entry point pfHash stays the default.
+typedef void (*pfHashWide)(const void *blob, const int len, const uint64_t *seed,
+                           void *out);
+
 enum HashQuality             {  SKIP,   POOR,   GOOD };
 struct HashInfo
 {
@@ -65,6 +71,9 @@ struct HashInfo
   const char * desc;
   enum HashQuality quality;
   const std::vector<uint64_t> secrets;
+  int seedbits;          // 0 means 32. Otherwise 64 or 128, and hashwide is set.
+  pfHashWide hashwide;
+  int seedBits ( void ) const { return seedbits ? seedbits : 32; }
 };
 
 struct ByteVec : public std::vector<uint8_t>

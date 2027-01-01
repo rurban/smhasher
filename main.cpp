@@ -721,8 +721,8 @@ HashInfo g_hashes[] =
 #ifdef HAVE_UMASH
 { umash32,              32, 0x9451AF3B, "umash32",     "umash 32", GOOD, {0x36ced9cb, 0x707764c0, 0x7a1583fe, 0xf4999214, 0xf838ac4a} /* !! */},
 { umash32_hi,           32, 0x0CC4850F, "umash32_hi",  "umash 32 hi", GOOD, {} },
-{ umash,                64, 0x161495C6, "umash64",     "umash 64", GOOD, {} },
-{ umash128,            128, 0x36D4EC95, "umash128",    "umash 128", GOOD, {} },
+{ umash,                64, 0x161495C6, "umash64",     "umash 64", GOOD, {}, 128, umash_wide64 },
+{ umash128,            128, 0x36D4EC95, "umash128",    "umash 128", GOOD, {}, 128, umash_wide128 },
 #endif
 #ifndef _MSC_VER
 { halftime_hash_style64_test,  64, 0x0, "halftime_hash64",    "NH tree hash variant", GOOD,
@@ -765,11 +765,11 @@ HashInfo g_hashes[] =
    0x6782737bea4239b9,     // bitflip1 ^ input
    0xaf56bc3b0996523a,     // bitflip2 ^ input[last 8]
    */
-  }},
+  }, 64, xxh3_wide},
 { xxh3low_test,         32, 0x087EA8D0, "xxh3low",     "XXH3 v0.8.4, low 32 bits", GOOD,
   {0x47ebda34, 0x22e17468, 0x27f8f2c4, 0x552fdf58, 0x7eed3644, 0xcdfec195} /* !! */},
 { xxh128_test,         128, 0x5AE48E84, "xxh128",      "XXH3 v0.8.4, 128-bit", GOOD,
-  {0x47ebda34}},
+  {0x47ebda34}, 64, xxh128_wide},
 { xxh128low_test,       64, 0x2BEC6C47, "xxh128low",   "XXH3 v0.8.4, low 64 bits", GOOD,
   {0x47ebda34}},
 { silicium_hash64_test,   64, 0x00000000, "silicium_hash64",  "SiliciumHash 64-bit (AVX2/SWAR)", GOOD, {}},
@@ -781,11 +781,11 @@ HashInfo g_hashes[] =
 #else
 { wyhash32low,          32, 0xC5DF9AA0, "wyhash32low", "wyhash v4.2 lower 32bit", GOOD,
   {0x1443cf9a, 0x2ae375a2, 0x729973d2, 0x72d3aa79, 0xd3e475d5} },
-{ wyhash_test,          64, 0x9DAE7DD3, "wyhash", "wyhash v4.2 (64-bit)", GOOD, {}},
+{ wyhash_test,          64, 0x9DAE7DD3, "wyhash", "wyhash v4.2 (64-bit)", GOOD, {}, 64, wyhash_wide},
 { w1hash_test,          64, 0x648948F1, "w1hash", "w1hash (64-bit)", GOOD, {}},
 #endif
 #ifdef HAVE_INT64
-{ rapidhash_test,       64, 0x1FDC65EE, "rapidhash", "rapidhash v3", GOOD, {}},
+{ rapidhash_test,       64, 0x1FDC65EE, "rapidhash", "rapidhash v3", GOOD, {}, 64, rapidhash_wide},
 { rapidhashMicro_test,  64, 0x6F183D61, "rapidhashMicro", "rapidhashMicro", GOOD, {}},
 { rapidhashNano_test,   64, 0x2C200DC7, "rapidhashNano", "rapidhashNano", GOOD, {}},
 #endif
@@ -797,7 +797,7 @@ HashInfo g_hashes[] =
 { khashv32_test,        32, 0xB69DF8EB, "k-hashv32",      khashv32_desc, GOOD, {}},
 { khashv64_test,        64, 0xA6B7E55B, "k-hashv64",      khashv64_desc, GOOD, {}},
 #endif
-{ komihash_test,        64, 0x8157FF6D, "komihash",    "komihash 5.34", GOOD, {} },
+{ komihash_test,        64, 0x8157FF6D, "komihash",    "komihash 5.34", GOOD, {}, 64, komihash_wide },
 { a5hash_test,          64, 0xADDE79B3, "a5hash",       "a5hash 5.25", GOOD, {} },
 #if !(defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)
 { a5hash32_test,        32, 0xA948D11B, "a5hash32",     "a5hash32 5.25", GOOD, {} },
@@ -1786,7 +1786,7 @@ void test ( hashfunc<hashtype> hash, HashInfo* info )
   if(g_testSeedSparse || g_testAll)
   {
     printf("[[[ Keyset 'SeedSparse' Tests ]]]\n\n");
-    bool result = SeedSparseTest<hashtype>( hash, g_testExtra ? 7 : 6, g_drawDiagram );
+    bool result = SeedSparseTest<hashtype>( hash, info, g_testExtra, g_drawDiagram );
     if(!result) printf("*********FAIL*********\n");
     printf("\n");
     fflush(NULL);
@@ -1795,9 +1795,7 @@ void test ( hashfunc<hashtype> hash, HashInfo* info )
   if(g_testSeedZeroes || g_testAll)
   {
     printf("[[[ Keyset 'SeedZeroes' Tests ]]]\n\n");
-    bool result = g_testExtra
-      ? SeedZeroesTest<hashtype>( hash, 1024, 3, g_drawDiagram )
-      : SeedZeroesTest<hashtype>( hash, 512, 2, g_drawDiagram );
+    bool result = SeedZeroesTest<hashtype>( hash, info, g_testExtra, g_drawDiagram );
     if(!result) printf("*********FAIL*********\n");
     printf("\n");
     fflush(NULL);
