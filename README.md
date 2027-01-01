@@ -390,9 +390,8 @@ tests then use seeds of that width: k is 6, 4 and 3 for 32, 64 and 128 bit seeds
 with `--extra`), and N is 512, 256 and 64 (1024, 1024 and 512 with `--extra`). The wide entry
 point must give the same result as the 32-bit one for 32-bit seeds, which is checked by
 `VerifyAll`. Wide seeds so far: wyhash, komihash, xxh3, xxh128 and rapidhash (64 bit), and umash
-(128 bit: the per-call seed and the seed of the derived parameters). UMASH fails SeedSparse because its
-64-bit per-call seed is only used modulo 2^61-1, so that for example the seeds
-0x200002 and 0x4000000000200000 give the same hash.
+(128 bit: the per-call seed and the seed of the derived parameters). UMASH fails SeedSparse: with fixed parameters, distinct low-weight 64-bit seeds collide
+for keys of 9 bytes and more (reported upstream as backtrace-labs/umash#41).
 
 Columns
 -------
