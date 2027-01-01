@@ -13,6 +13,10 @@
 #include <stdint.h>
 #include <stdio.h>
 
+#ifndef M_LN2
+#define M_LN2 0.693147180559945309417232121458
+#endif
+
 // A test fails if a random hash would be expected to do this badly less than
 // once in 2^PVALUE_FAIL_BITS tests. A full run has a few thousand tests.
 #define PVALUE_FAIL_BITS 20
