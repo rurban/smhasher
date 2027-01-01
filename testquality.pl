@@ -37,6 +37,8 @@ my @sections = (
   ["Keyset 'Text' Tests",                      "Text"],
   ["Keyset 'Zeroes' Tests",                    "Zeroes"],
   ["Keyset 'Seed' Tests",                      "Seed"],
+  ["Keyset 'SeedSparse' Tests",                "SeedSparse"],
+  ["Keyset 'SeedZeroes' Tests",                "SeedZeroes"],
   ["Keyset 'PerlinNoise' Tests",               "PerlinNoise"],
   ["Diff 'Differential' Tests",                "Diff"],
   ["DiffDist 'Differential Distribution' Tests","DiffDist"],
@@ -68,6 +70,8 @@ sub classify {
   return "Text"        if $e =~ /^Text$/;
   return "Zeroes"      if $e =~ /^Zeroes( \w+)?$/;
   return "Seed"        if $e =~ /^Seed$/;
+  return "SeedSparse"  if $e =~ /^SeedSparse$/;
+  return "SeedZeroes"  if $e =~ /^SeedZeroes$/;
   return "PerlinNoise" if $e =~ /^PerlinNoise$/;
   return "Diff"        if $e =~ /^Diff$/;
   return "LongNeighbors" if $e =~ /^LongNeighbors$/;

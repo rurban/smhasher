@@ -41,6 +41,8 @@ bool g_testTwoBytes    = false;
 bool g_testText        = false;
 bool g_testZeroes      = false;
 bool g_testSeed        = false;
+bool g_testSeedSparse  = false;
+bool g_testSeedZeroes  = false;
 bool g_testPerlinNoise = false;
 bool g_testDiff        = false;
 bool g_testDiffDist    = false;
@@ -75,6 +77,8 @@ TestOpts g_testopts[] =
 { g_testText,	        "Text" },
 { g_testZeroes,       "Zeroes" },
 { g_testSeed,	        "Seed" },
+{ g_testSeedSparse,  "SeedSparse" },
+{ g_testSeedZeroes,  "SeedZeroes" },
 { g_testPerlinNoise,	"PerlinNoise" },
 { g_testDiff,         "Diff" },
 { g_testDiffDist,     "DiffDist" },
@@ -1771,6 +1775,29 @@ void test ( hashfunc<hashtype> hash, HashInfo* info )
 
     result &= SeedTest<hashtype>( hash, 5000000U, g_drawDiagram );
 
+    if(!result) printf("*********FAIL*********\n");
+    printf("\n");
+    fflush(NULL);
+  }
+
+  //-----------------------------------------------------------------------------
+  // Keysets 'SeedSparse' and 'SeedZeroes' - structured seeds, 32 bit seeds only
+
+  if(g_testSeedSparse || g_testAll)
+  {
+    printf("[[[ Keyset 'SeedSparse' Tests ]]]\n\n");
+    bool result = SeedSparseTest<hashtype>( hash, g_testExtra ? 7 : 6, g_drawDiagram );
+    if(!result) printf("*********FAIL*********\n");
+    printf("\n");
+    fflush(NULL);
+  }
+
+  if(g_testSeedZeroes || g_testAll)
+  {
+    printf("[[[ Keyset 'SeedZeroes' Tests ]]]\n\n");
+    bool result = g_testExtra
+      ? SeedZeroesTest<hashtype>( hash, 1024, 3, g_drawDiagram )
+      : SeedZeroesTest<hashtype>( hash, 512, 2, g_drawDiagram );
     if(!result) printf("*********FAIL*********\n");
     printf("\n");
     fflush(NULL);

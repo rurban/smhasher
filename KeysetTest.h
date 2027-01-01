@@ -917,5 +917,87 @@ bool SeedTest ( pfHash hash, size_t keycount, bool drawDiagram )
 }
 
 //-----------------------------------------------------------------------------
+// Keyset 'SeedSparse' and 'SeedZeroes' - the seed is the structured input.
+// Seeds are 32 bits wide. "Sparse" seeds have at most maxbits bits set, or at
+// most maxbits bits cleared (0, 1, 2, powers of two, 0xffffffff, ...), which
+// are the seeds real programs use. A hash must still mix these well.
+
+static void SparseSeeds ( int maxbits, std::vector<uint32_t> & seeds )
+{
+  for(int pass = 0; pass < 2; pass++)
+  {
+    for(int b = 0; b <= maxbits; b++)
+    {
+      if(b == 0)
+      {
+        seeds.push_back(pass ? 0xffffffffU : 0U);
+        continue;
+      }
+      // Gosper's hack: all 32 bit values with exactly b bits set
+      uint32_t v = (b == 32) ? 0xffffffffU : ((1U << b) - 1);
+      while(true)
+      {
+        seeds.push_back(pass ? ~v : v);
+        uint32_t t = v | (v - 1);
+        uint32_t w = (t + 1) | (((~t & -~t) - 1) >> (__builtin_ctz(v) + 1));
+        if(w <= v || (t + 1) == 0) break;
+        v = w;
+      }
+    }
+  }
+}
+
+// One fixed text, hashed with every sparse seed.
+template < typename hashtype >
+bool SeedSparseTest ( pfHash hash, int maxbits, bool drawDiagram )
+{
+  std::vector<uint32_t> seeds;
+  SparseSeeds(maxbits, seeds);
+  printf("Keyset 'SeedSparse' - %zu seeds with up to %d bits set or cleared\n", seeds.size(), maxbits);
+
+  const char text[] = "Sphinx of black quartz, judge my vow";
+  const int len = (int)strlen(text);
+
+  std::vector<hashtype> hashes(seeds.size());
+  for(size_t i = 0; i < seeds.size(); i++)
+  {
+    Hash_Seed_init(hash, seeds[i]);
+    hash(text, len, seeds[i], &hashes[i]);
+  }
+
+  bool result = TestHashList(hashes, drawDiagram);
+  printf("\n");
+  return result;
+}
+
+// All-zero keys which differ only in their length, with every sparse seed.
+// There is no key data which could hide a seed or length that was merely
+// added or xored into the state.
+template < typename hashtype >
+bool SeedZeroesTest ( pfHash hash, int maxlen, int maxbits, bool drawDiagram )
+{
+  std::vector<uint32_t> seeds;
+  SparseSeeds(maxbits, seeds);
+  const size_t count = seeds.size() * (size_t)maxlen;
+  printf("Keyset 'SeedZeroes' - %d all-zero keys of length 1..%d, %zu seeds with up to %d bits set or cleared, %zu hashes\n",
+         maxlen, maxlen, seeds.size(), maxbits, count);
+
+  std::vector<uint8_t> zeros(maxlen, 0);
+  std::vector<hashtype> hashes(count);
+  size_t n = 0;
+  for(uint32_t seed : seeds)
+  {
+    Hash_Seed_init(hash, seed);
+    for(int len = 1; len <= maxlen; len++)
+      hash(&zeros[0], len, seed, &hashes[n++]);
+  }
+
+  bool result = TestHashList(hashes, drawDiagram);
+  printf("\n");
+  return result;
+}
+
+
+//-----------------------------------------------------------------------------
 
 void ReportCollisions ( pfHash hash );
