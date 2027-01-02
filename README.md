@@ -60,10 +60,10 @@ SMhasher
 | [crc32c_hw1](doc/crc32c_hw1.txt)                |      7626.17 |    50.21 | 228.50 (2) | 696 | Avalanche, Sparse, Permutation, Cyclic, TwoBytes, Text, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 2.80063e+08 !, BIC, insecure, 100% bias, collisions, distrib, machine-specific (x86 SSE4.2) |
 | [crc32c_hw64](doc/crc32c_hw64.txt)                  |      5579.17 |    40.87 | 202.19 (1) | 652 | Avalanche, Sparse, Permutation, Cyclic, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 1.82177e+10 !, Prng, BIC, insecure, 100% bias, collisions, distrib, machine-specific (SSE4.2/NEON) |
 | [crc32_pclmul](doc/crc32_pclmul.txt)          |      7963.20 |   106.02 | 567.70 (3) | 254 | Avalanche, Sparse, Permutation, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 1.48717e+08 !, BIC, insecure, 100% bias, collisions, distrib, machine-specific (x86 SSE4.2+PCLMUL) |
-| [crc64_jones1](doc/crc64_jones1.txt)          |      1673.67 |    83.00 | 249.16 (2) | | Avalanche, Sparse, Permutation, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 1.15122e+08 !, Prng, BIC, 00000000, insecure, 100% bias, collisions, distrib, machine-specific |
-| [crc64_jones2](doc/crc64_jones2.txt)          |      2968.07 |   314.60 | 253.01 (3) | | Avalanche, Sparse, Permutation, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 1.15122e+08 !, Prng, BIC, 00000000, insecure, 100% bias, collisions, distrib, machine-specific |
-| [crc64_jones3](doc/crc64_jones3.txt)          |      3398.80 |   302.59 | 258.16 (8) | | Avalanche, Sparse, Permutation, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 1.15122e+08 !, Prng, BIC, 00000000, insecure, 100% bias, collisions, distrib, machine-specific |
-| [crc64_jones](doc/crc64_jones.txt)            |      3512.66 |    80.70 | 251.40 (2) | | Avalanche, Sparse, Permutation, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 1.15122e+08 !, Prng, BIC, 00000000, insecure, 100% bias, collisions, distrib, machine-specific |
+| [crc64_jones1](doc/crc64_jones1.txt)          |      1673.67 |    83.00 | 249.16 (2) |2874 | Avalanche, Sparse, Permutation, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 1.15122e+08 !, Prng, BIC, 00000000, insecure, 100% bias, collisions, distrib, machine-specific |
+| [crc64_jones2](doc/crc64_jones2.txt)          |      2968.07 |   314.60 | 253.01 (3) |2874 | Avalanche, Sparse, Permutation, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 1.15122e+08 !, Prng, BIC, 00000000, insecure, 100% bias, collisions, distrib, machine-specific |
+| [crc64_jones3](doc/crc64_jones3.txt)          |      3398.80 |   302.59 | 258.16 (8) |2874 | Avalanche, Sparse, Permutation, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 1.15122e+08 !, Prng, BIC, 00000000, insecure, 100% bias, collisions, distrib, machine-specific |
+| [crc64_jones](doc/crc64_jones.txt)            |      3512.66 |    80.70 | 251.40 (2) |2775 | Avalanche, Sparse, Permutation, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 1.15122e+08 !, Prng, BIC, 00000000, insecure, 100% bias, collisions, distrib, machine-specific |
 | [o1hash](doc/o1hash.txt)                      |  11530366.92 |    18.40 | 206.94 (1) | 101 | Avalanche, Sparse, Permutation, Window, Cyclic, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, Diff, DiffDist, Moment Chi2 1.36999e+10 !, Prng, BIC, 534 bad seeds, insecure, no seed, zeros, fails all tests |
 | [fibonacci](doc/fibonacci.txt)                |     15409.62 |    22.67 | 872.83 (3) |1692 | Avalanche, Sparse, Permutation, Window, Cyclic, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, Diff, DiffDist, Moment Chi2 1.33728e+08 !, Prng, BIC, UB, zeros, fails all tests |
 | [FNV1a](doc/FNV1a.txt)                        |       754.70 |    75.28 | 226.30 (2) |  54 | Avalanche, Sparse, Permutation, Cyclic, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 574183, BIC, Prover, bad seed, zeros, fails all tests |
@@ -85,9 +85,9 @@ SMhasher
 | [JenkinsOOAT](doc/JenkinsOOAT.txt)            |       615.60 |   111.23 | 251.08 (2) | 150 | Sparse, Permutation, Window, TwoBytes, Text, Zeroes, SeedZeroes, PerlinNoise, DiffDist, bad seed 0, 53.5% bias, fails all tests |
 | [JenkinsOOAT_perl](doc/JenkinsOOAT_perl.txt)  |       631.79 |    93.13 | 232.44 (1) |  65 | Avalanche, Sparse, Permutation, Window, TwoBytes, Text, Zeroes, SeedZeroes, PerlinNoise, DiffDist, LongNeighbors, BIC, bad seed 0, 1.5-11.5% bias, 7.2x collisions |
 | [MicroOAAT](doc/MicroOAAT.txt)                |       730.89 |    78.25 | 236.07 (3) |  78 | Avalanche, Sparse, Permutation, TwoBytes, Text, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 8.07505e+08 !, BIC, 100% bias, distrib |
-| [pearsonhash64](doc/pearsonhash64.txt)        |       439.85 |   123.07 | 213.68 (1) | | Avalanche, Sparse, Permutation, Cyclic, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 1.4654e+06 !, BIC, SSSE3 only. broken MSVC |
-| [pearsonhash128](doc/pearsonhash128.txt)      |       438.49 |   123.81 | 212.89 (2) | | Avalanche, Sparse, Permutation, Cyclic, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 1.46523e+06 !, BIC, SSSE3 only. broken MSVC |
-| [pearsonhash256](doc/pearsonhash256.txt)      |       440.63 |   120.72 | 224.63 (2) | | Avalanche, Sparse, Permutation, Cyclic, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 486691, BIC, SSSE3 only. broken MSVC |
+| [pearsonhash64](doc/pearsonhash64.txt)        |       439.85 |   123.07 | 213.68 (1) | 131 | Avalanche, Sparse, Permutation, Cyclic, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 1.4654e+06 !, BIC, SSSE3 only. broken MSVC |
+| [pearsonhash128](doc/pearsonhash128.txt)      |       438.49 |   123.81 | 212.89 (2) | 131 | Avalanche, Sparse, Permutation, Cyclic, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 1.46523e+06 !, BIC, SSSE3 only. broken MSVC |
+| [pearsonhash256](doc/pearsonhash256.txt)      |       440.63 |   120.72 | 224.63 (2) | 164 | Avalanche, Sparse, Permutation, Cyclic, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 486691, BIC, SSSE3 only. broken MSVC |
 | [VHASH_32](doc/VHASH_32.txt)                  |     13084.37 |    65.45 | 280.14 (2) |1231 | Avalanche, Sparse, Permutation, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, sanity, MomentChi2 |
 | [VHASH_64](doc/VHASH_64.txt)                  |     13217.64 |    64.90 | 270.04 (2) |1231 | Avalanche, Sparse, Permutation, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, sanity |
 | [farsh32](doc/farsh32.txt)                    |     27583.89 |    65.65 | 266.64 (2) | 944 | Permutation, TwoBytes, Zeroes, SeedZeroes, LongNeighbors, insecure: AppendedZeroes, collisions+bias, MomentChi2 |
@@ -128,7 +128,7 @@ SMhasher
 | [t1ha2_stream](doc/t1ha2_stream.txt)          |     13673.22 |    81.12 | 263.88 (3) |1643 | Sparse, Permutation, LongNeighbors |
 | [t1ha2_stream128](doc/t1ha2_stream128.txt)    |     13913.43 |    94.60 | 296.15 (4) |1570 | Sparse, Permutation, LongNeighbors |
 | [aesni-majek64](doc/aesni-majek64.txt)                |      5365.60 |    57.21 | 255.87 (3) | 590 | Permutation, TwoBytes, Zeroes, SeedZeroes, PerlinNoise, fails many tests, machine-specific (x64 AES-NI) |
-| [aesni-hash-peterrk](doc/aesni-hash-peterrk.txt)|   29107.73 |    28.86 | 217.57 (1) | | Sparse, Permutation, TwoBytes, Text, SeedZeroes, PerlinNoise, machine-specific (x64 AES-NI) |
+| [aesni-hash-peterrk](doc/aesni-hash-peterrk.txt)|   29107.73 |    28.86 | 217.57 (1) |1135 | Sparse, Permutation, TwoBytes, Text, SeedZeroes, PerlinNoise, machine-specific (x64 AES-NI) |
 | [falkhash](doc/falkhash.txt)                  |     52401.48 |   122.70 | 316.79 (4) | 264 | Sparse, LongNeighbors, machine-specific (x64 AES-NI) |
 | [MeowHash](doc/MeowHash.txt)                  |     29969.81 |    64.90 | 273.79 (8) |1764 | invertible, machine-specific (x64 AES-NI) |
 | [MeowHash64low](doc/MeowHash64low.txt)        |     29438.45 |    63.76 | 269.41 (4) |1764 | invertible, machine-specific (x64 AES-NI) |
@@ -136,7 +136,7 @@ SMhasher
 | --------------------------------------        |              |          |            |     |                            |
 | [tifuhash_64](doc/tifuhash_64.txt)            |        35.60 |  1679.52 |1212.75 (15)| 276 | TwoBytes, Zeroes, Seed, SeedSparse, SeedZeroes, Cyclic low32 |
 | [floppsyhash](doc/floppsyhash.txt)            |        35.72 |  1868.92 |1411.07 (7) | 616 | Avalanche, Sparse, Permutation, Cyclic, TwoBytes, Text, Zeroes, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 4.03929e+09 !, Prng, BIC |
-| [Tachyon](doc/Tachyon.txt)                    |       460.14 |   370.28 | 851.29 (2) | | AES only                     |
+| [Tachyon](doc/Tachyon.txt)                    |       460.14 |   370.28 | 851.29 (2) |2023 | AES only                     |
 | [beamsplitter](doc/beamsplitter.txt)          |       789.22 |   682.45 |1150.33 (26)|4203 | UB                           |
 | [discohash1](doc/discohash1.txt)              |      4152.62 |   202.14 | 414.34 (4) |1294 |                              |
 | [discohash1-128](doc/discohash1-128.txt)      |      4064.39 |   231.06 | 430.94 (6) |1294 |                              |
@@ -188,7 +188,7 @@ SMhasher
 | [CityCrc256](doc/CityCrc256.txt)              |     12428.45 |   164.93 | 358.73 (2) |1729 | Seed, SeedSparse, SeedZeroes, PerlinNoise |
 | [FarmHash32](doc/FarmHash32.txt)              |     22136.14 |    46.75 | 258.73 (2) |11489 | SeedSparse, machine-specific (x64 SSE4/AVX) |
 | [FarmHash64](doc/FarmHash64.txt)              |     12929.54 |    46.82 | 238.50 (2) |3758 | SeedSparse                   |
-| [FarmHash128](doc/FarmHash128.txt)            |     14454.12 |    68.09 | 254.04 (2) | |                              |
+| [FarmHash128](doc/FarmHash128.txt)            |     14454.12 |    68.09 | 254.04 (2) |2685 |                              |
 | [farmhash32_c](doc/farmhash32_c.txt)          |     22150.13 |    46.08 | 251.43 (3) | 762 | SeedSparse, machine-specific (x64 SSE4/AVX) |
 | [farmhash64_c](doc/farmhash64_c.txt)          |     12925.73 |    46.76 | 239.47 (2) |3688 | SeedSparse                   |
 | [farmhash128_c](doc/farmhash128_c.txt)        |     14284.69 |    68.80 | 256.66 (3) |1890 |                              |
@@ -237,23 +237,23 @@ SMhasher
 | [k-hashv64](doc/k-hashv64.txt)                |      9251.05 |    51.72 | 251.83 (2) |1280 | Permutation                  |
 | [komihash](doc/komihash.txt)                  |     11143.94 |    33.67 | 483.19 (11)|1015 |                              |
 | [a5hash](doc/a5hash.txt)                      |      9730.52 |    28.84 | 469.50 (5) | 372 |                              |
-| [a5hash32](doc/a5hash32.txt)                  |      7991.78 |    22.20 | -          |      |                                |
-| [a5hash128](doc/a5hash128.txt)                |     17918.04 |    52.60 | -          |      |                                |
-| [a5hash128_64](doc/a5hash128_64.txt)          |     18287.23 |    20.84 | -          |      |                                |
-| [fxhash32](doc/fxhash32.txt)                  |      2859.92 |    25.84 | 166.00 (10) |      | Avalanche, Sparse, Permutation, Window, TwoBytes, Text, Zeroes, SeedZeroes, PerlinNoise, Diff, DiffDist, Moment Chi2 3.06771e+08 ! |
-| [fxhash64](doc/fxhash64.txt)                  |      5694.31 |    19.51 | 834.55 (136) |      | Avalanche, Sparse, Permutation, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, Diff, DiffDist, Moment Chi2 1.70603e+08 !, Prng |
-| [hashtron](doc/hashtron.txt)                  |       157.16 |   295.82 | -          |      | Avalanche, Sparse, Permutation, Window, Cyclic, TwoBytes, Text, Zeroes, SeedZeroes, PerlinNoise, Diff, DiffDist, Moment Chi2 1.78913e+09 ! |
-| [silicium_hash64](doc/silicium_hash64.txt)    |     59556.88 |    24.90 | 122.92 (2) |      | Sparse, Permutation, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 547.11 |
+| [a5hash32](doc/a5hash32.txt)                  |      7991.78 |    22.20 | -          | 564 |                                |
+| [a5hash128](doc/a5hash128.txt)                |     17918.04 |    52.60 | -          |1214 |                                |
+| [a5hash128_64](doc/a5hash128_64.txt)          |     18287.23 |    20.84 | -          | 891 |                                |
+| [fxhash32](doc/fxhash32.txt)                  |      2859.92 |    25.84 | 166.00 (10) | 149 | Avalanche, Sparse, Permutation, Window, TwoBytes, Text, Zeroes, SeedZeroes, PerlinNoise, Diff, DiffDist, Moment Chi2 3.06771e+08 ! |
+| [fxhash64](doc/fxhash64.txt)                  |      5694.31 |    19.51 | 834.55 (136) | 227 | Avalanche, Sparse, Permutation, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, Diff, DiffDist, Moment Chi2 1.70603e+08 !, Prng |
+| [hashtron](doc/hashtron.txt)                  |       157.16 |   295.82 | -          | 637 | Avalanche, Sparse, Permutation, Window, Cyclic, TwoBytes, Text, Zeroes, SeedZeroes, PerlinNoise, Diff, DiffDist, Moment Chi2 1.78913e+09 ! |
+| [silicium_hash64](doc/silicium_hash64.txt)    |     59556.88 |    24.90 | 122.92 (2) |1450 | Sparse, Permutation, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 547.11 |
 | [polymur](doc/polymur.txt)                    |      9913.53 |    41.68 | 232.56 (3) |1141 |                              |
 | [gxhash32](doc/gxhash32.txt)                  |     47943.08 |    37.71 | 251.38 (2) | 736 | Sparse, Permutation, TwoBytes, 10 bad seeds, oob UB, AES only |
 | [gxhash64](doc/gxhash64.txt)                  |     48919.73 |    36.61 | 236.98 (3) | 720 | Sparse, Permutation, TwoBytes, Text, oob UB, AES only |
-| [lanehash64](doc/lanehash64.txt)              |    131191.59 |    16.85 |  97.31 (3) | |                              |
-| [lanehash128](doc/lanehash128.txt)            |    130691.49 |    18.33 |  99.11 (1) | |                              |
+| [lanehash64](doc/lanehash64.txt)              |    131191.59 |    16.85 |  97.31 (3) |5858 |                              |
+| [lanehash128](doc/lanehash128.txt)            |    130691.49 |    18.33 |  99.11 (1) |5879 |                              |
 | [lanehash_aes64](doc/lanehash_aes64.txt)      |     43802.63 |    21.82 | 119.16 (2) |3834 | AES only                   |
 | [lanehash_aes128](doc/lanehash_aes128.txt)    |     44261.24 |    25.31 | 138.73 (2) |3638 | Sparse high32, AES only    |
-| [fifty2hash64](doc/fifty2hash64.txt)          |      6411.81 |    32.07 | 453.69 (2) | |                              |
-| [fifty2hash128](doc/fifty2hash128.txt)        |      6790.27 |    36.29 | 459.37 (1) | |                              |
-| [hassh64](doc/hassh64.txt)                    |     17779.27 |    33.25 | 598.66 (60)| |                              |
+| [fifty2hash64](doc/fifty2hash64.txt)          |      6411.81 |    32.07 | 453.69 (2) |10058 |                              |
+| [fifty2hash128](doc/fifty2hash128.txt)        |      6790.27 |    36.29 | 459.37 (1) |10993 |                              |
+| [hassh64](doc/hassh64.txt)                    |     17779.27 |    33.25 | 598.66 (60)|5948 |                              |
 | [chainhash](doc/chainhash.txt)                |     21654.74 |    80.11 | 507.10 (1) |2027 |                              |
 | [chainhash-128](doc/chainhash-128.txt)        |     13413.90 |   127.16 | 568.66 (1) |1650 |                              |
 
@@ -414,7 +414,8 @@ fast C++ hashmap get queries, with the standard deviation in
 brackets. This tests the inlinability of the hash function in practise (see size).
 The smaller the better.
 
-size: The object size in byte on AMD64. This affects the inlinability in e.g. hash tables.
+size: The object size in byte on AMD64, counted by `./objsize.pl` in the Release build: the
+hash function and the functions it calls directly. This affects the inlinability in e.g. hash tables.
 The smaller the better.
 
 Quality problems: See the failures in the linked doc.

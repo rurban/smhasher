@@ -24,6 +24,7 @@ if test -z "$@"; then
     test -f log.hashes && mv log.hashes log.hashes.bak
     (for g in `build/SMHasher --listnames`; do
          build/SMHasher $g | tee doc/$g.txt;
+        ./objsize.pl $g;
         ./collision_solver.py --section $g | tee -a doc/$g.txt;
         ./collision_prover.py --section $g | tee -a doc/$g.txt;
         ./testseeds.sh $g;
@@ -35,6 +36,7 @@ else
         ./collision_prover.py --section $g | tee -a doc/$g.txt
         ./speed.pl $H doc/$g.txt && \
             ./fixupdocspeeds.pl doc/$g.txt
+        ./objsize.pl $g
         ./testseeds.sh $g
         ./testquality.pl doc/$g.txt
     done
