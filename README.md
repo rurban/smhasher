@@ -237,6 +237,13 @@ SMhasher
 | [k-hashv64](doc/k-hashv64.txt)                |      9251.05 |    51.72 | 251.83 (2) |1280 | Permutation                  |
 | [komihash](doc/komihash.txt)                  |     11143.94 |    33.67 | 483.19 (11)|1015 |                              |
 | [a5hash](doc/a5hash.txt)                      |      9730.52 |    28.84 | 469.50 (5) | 372 |                              |
+| [a5hash32](doc/a5hash32.txt)                  |      7991.78 |    22.20 | -          |      |                                |
+| [a5hash128](doc/a5hash128.txt)                |     17918.04 |    52.60 | -          |      |                                |
+| [a5hash128_64](doc/a5hash128_64.txt)          |     18287.23 |    20.84 | -          |      |                                |
+| [fxhash32](doc/fxhash32.txt)                  |      2859.92 |    25.84 | 166.00 (10) |      | Avalanche, Sparse, Permutation, Window, TwoBytes, Text, Zeroes, SeedZeroes, PerlinNoise, Diff, DiffDist, Moment Chi2 3.06771e+08 ! |
+| [fxhash64](doc/fxhash64.txt)                  |      5694.31 |    19.51 | 834.55 (136) |      | Avalanche, Sparse, Permutation, TwoBytes, Text, Zeroes, Seed, SeedSparse, SeedZeroes, PerlinNoise, Diff, DiffDist, Moment Chi2 1.70603e+08 !, Prng |
+| [hashtron](doc/hashtron.txt)                  |       157.16 |   295.82 | -          |      | Avalanche, Sparse, Permutation, Window, Cyclic, TwoBytes, Text, Zeroes, SeedZeroes, PerlinNoise, Diff, DiffDist, Moment Chi2 1.78913e+09 ! |
+| [silicium_hash64](doc/silicium_hash64.txt)    |     59556.88 |    24.90 | 122.92 (2) |      | Sparse, Permutation, SeedZeroes, PerlinNoise, DiffDist, Moment Chi2 547.11 |
 | [polymur](doc/polymur.txt)                    |      9913.53 |    41.68 | 232.56 (3) |1141 |                              |
 | [gxhash32](doc/gxhash32.txt)                  |     47943.08 |    37.71 | 251.38 (2) | 736 | Sparse, Permutation, TwoBytes, 10 bad seeds, oob UB, AES only |
 | [gxhash64](doc/gxhash64.txt)                  |     48919.73 |    36.61 | 236.98 (3) | 720 | Sparse, Permutation, TwoBytes, Text, oob UB, AES only |
